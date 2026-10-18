@@ -102,7 +102,7 @@ $scraper->sources(Kind::RacerComments);        // list<SourceDescriptor>（全�
 | キー | 場 | 入口 URL | 保持 | ライブ限定 | 日付を名乗るか | コメントの種類と `label` |
 |---|---|---|---|---|---|---|
 | `omura` | 24 大村 | `https://www.omurakyotei.jp/yosou/comment.php?day={YYYYMMDD}` | 開催中の節のみ | いいえ | 名乗る | 本文 → `previous_day`<br>赤字（当日の更新）→ `same_day`<br>赤字が「レース後」で始まり、末尾に `[HH:MM]` の時刻があるもの → `after_race`<br>（`same_day` も、末尾に `[HH:MM]` があれば `time` に入る。「レース後」で始まっても時刻が無ければ `same_day`） |
-| `karatsu` | 23 唐津 | `https://www.boatrace-karatsu.jp/sp/index.php?page=raceinfo-racers_comment&day={YYYYMMDD}` | 未測定 | いいえ | 名乗る | 前日 → `previous_day`（`label_source` は「前日」）<br>直前 → `same_day`（`label_source` は「直前」） |
+| `karatsu` | 23 唐津 | `https://www.boatrace-karatsu.jp/sp/index.php?page=raceinfo-racers_comment&day={YYYYMMDD}` | 未測定 | いいえ | 名乗る | 前日 → `previous_day`（`label_source` は「前日」）<br>直前 → `same_day`（`label_source` は「直前」。`time` は末尾の「（HH：MM現在）」から取る） |
 | `ashiya` | 21 芦屋 | `https://www.boatrace-ashiya.com/modules/raceinfo/?page=index_racers_comment` | 当日のみ | いいえ | 名乗る | `previous_day` のみ（常にこの値。公式サイトの注記「コメントは前日のものになります」に基づく固定値で、`label_source` は `null`） |
 
 - 「ライブ限定」は、締切前の窓にしか存在しないかどうかです。3 ソースとも「いいえ」です。
@@ -166,7 +166,7 @@ $scraper->sources(Kind::RacerComments);        // list<SourceDescriptor>（全�
 
 - 利用時は、各場の公式サイトの利用規約を遵守してください。
 - **大村**は、開催中の節の外の日付を要求すると、その日付ではなく最新日のページを返します。ページが名乗る日付で弾くため、このライブラリは節の外では `null` を返します。
-- **唐津の直前コメント**の markup は、実ページの完成形を確認できていないため、手で編集した fixture（`tests/fixtures/karatsu-20261018-live.html`）で仮置きしています。実際の直前が載ったページで確かめるまでは、直前の読み取りは推定を含みます。
+- **唐津の直前コメント**の markup は、2026-10-18 に実ページで確認しています（`<p class='cComment u-accent'>` で、末尾に「（HH：MM現在）」の時刻が付きます）。
 - スクレイピング対象のサイトの構造が変更された場合、正しくデータを取得できなくなる可能性があります。通常のテストは固定した fixture を読むため、その検知は smoke が担います。
 - smoke（`vendor/bin/phpunit --testsuite=Smoke`）は、各ソースが保持しているはずの日を実際に叩く唯一のテストで、GitHub Actions で毎朝 09:30 JST に回します。GitHub のホステッドランナーは日本国外の IP のため、場のサイトに遮断されることがあります。その場合は smoke を手動実行（`workflow_dispatch` のみ）に切り替えます。
 - ライブラリはキャッシュを持ちません。蓄積や再利用が要る場合は、利用側で保存してください。

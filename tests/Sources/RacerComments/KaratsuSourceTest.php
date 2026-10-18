@@ -69,19 +69,25 @@ final class KaratsuSourceTest extends TestCase
             [
                 'label_source' => '前日',
                 'label' => 'previous_day',
-                'text' => 'まだはっきりは分からないけど悪くはなくて普通かな。',
+                'text' => '特訓では一緒ぐらい。起こしで引きずったりはしない。',
                 'time_source' => null,
                 'time' => null,
             ],
             [
                 'label_source' => '直前',
                 'label' => 'same_day',
-                'text' => '直前の談話です。',
-                'time_source' => null,
-                'time' => null,
+                'text' => 'プロペラとチルトを調整。手前が合うように調整をして、バランスが取れるようになった。',
+                'time_source' => '（14：01現在）',
+                'time' => '14:01',
             ],
-        ], $r['racers'][3415]['comments']);
-        $this->assertCount(1, $r['racers'][3623]['comments']);
+        ], $r['racers'][4448]['comments']);
+
+        $counts = array_count_values(array_map(static fn(array $racer): int => count($racer['comments']), $r['racers']));
+        $this->assertSame(4, $counts[2] ?? 0);
+        $this->assertSame(46, $counts[1] ?? 0);
+        $this->assertCount(2, $counts);
+        $this->assertSame('previous_day', $r['racers'][3415]['comments'][0]['label']);
+        $this->assertCount(1, $r['racers'][3415]['comments']);
     }
 
     public function testReturnsNullOnANonRaceDay(): void

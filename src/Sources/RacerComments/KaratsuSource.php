@@ -238,12 +238,25 @@ final class KaratsuSource implements RacerCommentSource
                 continue;
             }
 
+            $timeSource = null;
+            $time = null;
+
+            if ($accent && preg_match('/[（(]\s*(\d{1,2}[：:]\d{2})\s*現在\s*[）)]\s*$/u', $text, $matches) === 1) {
+                $timeSource = $matches[0];
+                $time = Normalizer::time($matches[1]);
+                $text = trim(substr($text, 0, -strlen($matches[0])));
+
+                if ($text === '') {
+                    continue;
+                }
+            }
+
             $comments[] = [
                 'label_source' => $label[0],
                 'label' => $label[1],
                 'text' => $text,
-                'time_source' => null,
-                'time' => null,
+                'time_source' => $timeSource,
+                'time' => $time,
             ];
         }
 
