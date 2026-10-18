@@ -47,7 +47,7 @@ final class Normalizer
             return null;
         }
 
-        $spaced = preg_replace('/[\x{3000}\x{00A0}]/u', ' ', $value) ?? '';
+        $spaced = preg_replace('/[\x{3000}\x{00A0}\t\r\n]/u', ' ', $value) ?? '';
         $trimmed = trim($spaced, ' ');
 
         if ($trimmed === '') {

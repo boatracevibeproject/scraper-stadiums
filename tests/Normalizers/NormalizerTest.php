@@ -20,6 +20,7 @@ final class NormalizerTest extends TestCase
         $this->assertSame('角 ひとみ', Normalizer::name('角　　ひとみ'));
         $this->assertSame('森 竜也', Normalizer::name('森　　　竜也'));
         $this->assertSame('マイケル田代', Normalizer::name('マイケル田代'));
+        $this->assertSame('石川 真二', Normalizer::name("\n\t\t石 川  真 二\n\t"));
         $this->assertNull(Normalizer::name(' '));
     }
 

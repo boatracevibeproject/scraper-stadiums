@@ -28,6 +28,8 @@ final class OmuraSource implements RacerCommentSource
 {
     public const string URL_FORMAT = 'https://www.omurakyotei.jp/yosou/comment.php?day=%s';
 
+    private const array HEADERS = ['選手名', 'コメント', 'モーター', '過去コメント'];
+
     /**
      * @param \BVP\Scraper\Stadiums\Http\Fetcher $fetcher
      */
@@ -76,6 +78,10 @@ final class OmuraSource implements RacerCommentSource
             throw new UnexpectedPageException('The page skeleton is gone: ' . $url);
         }
 
+        if ($this->headers($crawler) !== self::HEADERS) {
+            throw new UnexpectedPageException('The column layout has changed: ' . $url);
+        }
+
         $pageDateSource = $this->pageDateSource($crawler);
 
         if ($pageDateSource === null) {
@@ -88,6 +94,12 @@ final class OmuraSource implements RacerCommentSource
             return null;
         }
 
+        $racers = $this->racers($crawler);
+
+        if ($racers === []) {
+            throw new UnexpectedPageException('No racer row could be read: ' . $url);
+        }
+
         return [
             'source' => 'omura',
             'url' => $url,
@@ -96,8 +108,23 @@ final class OmuraSource implements RacerCommentSource
             'stadium_number' => $stadiumNumber,
             'page_date_source' => $pageDateSource,
             'page_date' => $pageDate,
-            'racers' => $this->racers($crawler),
+            'racers' => $racers,
         ];
+    }
+
+    /**
+     * @param \Symfony\Component\DomCrawler\Crawler $crawler
+     * @return list<?string>
+     */
+    private function headers(Crawler $crawler): array
+    {
+        $headers = [];
+
+        foreach ($crawler->filter('#tblcomment th') as $node) {
+            $headers[] = Normalizer::text($node->textContent);
+        }
+
+        return $headers;
     }
 
     /**

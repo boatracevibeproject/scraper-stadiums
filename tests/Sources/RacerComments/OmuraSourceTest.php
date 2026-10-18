@@ -60,18 +60,38 @@ final class OmuraSourceTest extends TestCase
         $r = $this->source([self::URL_17 => 'omura-20261017.html'])->scrapeDay(Carbon::parse('2026-10-17'), 24);
 
         $this->assertNotNull($r);
-        $c = $r['racers'][3613]['comments'];
-        $this->assertCount(2, $c);
-        $this->assertSame('same_day', $c[1]['label']);
-        $this->assertSame('19:12', $c[1]['time']);
-        $this->assertSame('[19:12]', $c[1]['time_source']);
-        $this->assertStringStartsWith('試運転では昨日と同じ感じでした。', $c[1]['text']);
-
-        $c = $r['racers'][3687]['comments'];
-        $this->assertSame('after_race', $c[1]['label']);
-        $this->assertSame('レース後', $c[1]['label_source']);
-        $this->assertSame('18:10', $c[1]['time']);
-        $this->assertStringStartsWith('前半レースは重かったです。', $c[1]['text']);
+        $this->assertSame([
+            [
+                'label_source' => null,
+                'label' => 'previous_day',
+                'text' => '操縦性がいいですね。足は威張れる感じではない。',
+                'time_source' => null,
+                'time' => null,
+            ],
+            [
+                'label_source' => null,
+                'label' => 'same_day',
+                'text' => '試運転では昨日と同じ感じでした。出足や伸びは普通は十分あるし、操縦性がいいです。あとは微調整くらいです。',
+                'time_source' => '[19:12]',
+                'time' => '19:12',
+            ],
+        ], $r['racers'][3613]['comments']);
+        $this->assertSame([
+            [
+                'label_source' => null,
+                'label' => 'previous_day',
+                'text' => '全部が良くなかった。',
+                'time_source' => null,
+                'time' => null,
+            ],
+            [
+                'label_source' => 'レース後',
+                'label' => 'after_race',
+                'text' => '前半レースは重かったです。ペラ調整は戻していこうかと思います。',
+                'time_source' => '[18:10]',
+                'time' => '18:10',
+            ],
+        ], $r['racers'][3687]['comments']);
     }
 
     public function testReturnsNullWhenThePageNamesAnotherDay(): void
@@ -89,5 +109,19 @@ final class OmuraSourceTest extends TestCase
         $this->expectException(UnexpectedPageException::class);
 
         $this->source([self::URL_17 => 'maintenance.html'])->scrapeDay(Carbon::parse('2026-10-17'), 24);
+    }
+
+    public function testThrowsWhenNoRacerRowCanBeRead(): void
+    {
+        $this->expectException(UnexpectedPageException::class);
+
+        $this->source([self::URL_17 => 'omura-20261017-no-toban.html'])->scrapeDay(Carbon::parse('2026-10-17'), 24);
+    }
+
+    public function testThrowsWhenTheColumnLayoutChanges(): void
+    {
+        $this->expectException(UnexpectedPageException::class);
+
+        $this->source([self::URL_17 => 'omura-20261017-extra-column.html'])->scrapeDay(Carbon::parse('2026-10-17'), 24);
     }
 }
