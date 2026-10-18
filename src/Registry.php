@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 namespace BVP\Scraper\Stadiums;
 
+use BVP\Scraper\Stadiums\Sources\RacerComments\AshiyaSource;
+use BVP\Scraper\Stadiums\Sources\RacerComments\KaratsuSource;
+use BVP\Scraper\Stadiums\Sources\RacerComments\OmuraSource;
 use InvalidArgumentException;
 
 /**
@@ -15,6 +18,19 @@ final class Registry
      * @var list<SourceDescriptor>
      */
     private array $descriptors = [];
+
+    /**
+     * @return self
+     */
+    public static function default(): self
+    {
+        $registry = new self();
+        $registry->register(OmuraSource::descriptor());
+        $registry->register(KaratsuSource::descriptor());
+        $registry->register(AshiyaSource::descriptor());
+
+        return $registry;
+    }
 
     /**
      * @param SourceDescriptor $descriptor
