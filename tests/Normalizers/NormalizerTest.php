@@ -52,4 +52,12 @@ final class NormalizerTest extends TestCase
         $this->assertSame(3415, Normalizer::number('3415'));
         $this->assertNull(Normalizer::number('341'));
     }
+
+    public function testNumberAndTimeAcceptFullWidthDigits(): void
+    {
+        $this->assertSame(3415, Normalizer::number('３４１５'));
+        $this->assertNull(Normalizer::number('abcd'));
+        $this->assertSame('19:12', Normalizer::time('１９:１２'));
+        $this->assertSame('19:12', Normalizer::time('１９：１２'));
+    }
 }

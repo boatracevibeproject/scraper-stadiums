@@ -80,8 +80,9 @@ final class Normalizer
     public static function number(?string $value): ?int
     {
         $text = self::text($value);
+        $text = $text === null ? null : mb_convert_kana($text, 'n', 'UTF-8');
 
-        return $text !== null && preg_match('/^\d{4}$/u', $text) === 1 ? (int) $text : null;
+        return $text !== null && preg_match('/^[0-9]{4}$/u', $text) === 1 ? (int) $text : null;
     }
 
     public static function rankNumber(?string $value): ?int
@@ -102,7 +103,12 @@ final class Normalizer
 
     public static function time(?string $value): ?string
     {
-        if ($value === null || preg_match('/(\d{1,2}):(\d{2})/u', $value, $matches) !== 1) {
+        if ($value === null) {
+            return null;
+        }
+
+        $normalized = str_replace('：', ':', mb_convert_kana($value, 'n', 'UTF-8'));
+        if (preg_match('/([0-9]{1,2}):([0-9]{2})/u', $normalized, $matches) !== 1) {
             return null;
         }
 
