@@ -1,0 +1,54 @@
+name: Smoke
+
+# The rest of the suite reads frozen fixtures, so nothing else notices when
+# a stadium's official site changes shape. This job is the only one that asks
+# the live sites, and it is kept off push/pull_request so a redesign (or a site
+# simply being down) never blocks a merge — it reports on its own schedule
+# instead.
+#
+# GitHub's hosted runners use non-Japanese IPs. If the stadium sites reject
+# them, drop the `schedule` trigger below and leave this workflow as
+# `workflow_dispatch` only (and run it by hand from a Japanese network).
+
+on:
+  schedule:
+    - cron: '30 0 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    name: Stadium sites smoke on PHP ${{ matrix.php-version }} (Ubuntu 24.04)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    strategy:
+      matrix:
+        # The floor this package supports, so a live run doubles as a check
+        # that nothing has crept in that only works on a newer PHP.
+        php-version:
+          - '8.3'
+    steps:
+      - name: Setup PHP ${{ matrix.php-version }}
+        uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962
+        with:
+          php-version: ${{ matrix.php-version }}
+          extensions: mbstring, xml
+
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+
+      - name: Install dependencies
+        run: composer update --prefer-dist --no-interaction --no-progress
+
+      # A single dropped connection should not raise an alarm about the site
+      # having changed, so one blip is forgiven and only a repeat fails.
+      - name: Run the smoke suite against each stadium's official site
+        run: |
+          vendor/bin/phpunit --configuration=phpunit.xml.dist --testsuite=Smoke --no-progress && exit 0
+          echo '::warning::First smoke attempt failed; retrying once in 60s.'
+          sleep 60
+          vendor/bin/phpunit --configuration=phpunit.xml.dist --testsuite=Smoke --no-progress
