@@ -124,4 +124,21 @@ final class OmuraSourceTest extends TestCase
 
         $this->source([self::URL_17 => 'omura-20261017-extra-column.html'])->scrapeDay(Carbon::parse('2026-10-17'), 24);
     }
+
+    public function testReturnsNullWhenTheCommentTableIsEmpty(): void
+    {
+        $this->assertNull($this->source([self::URL_17 => 'omura-20261017-empty-table.html'])->scrapeDay(Carbon::parse('2026-10-17'), 24));
+    }
+
+    public function testReadsTheFirstDayOfTheMeeting(): void
+    {
+        $r = $this->source(['https://www.omurakyotei.jp/yosou/comment.php?day=20261014' => 'omura-20261014.html'])->scrapeDay(Carbon::parse('2026-10-14'), 24);
+
+        $this->assertNotNull($r);
+        $this->assertCount(44, $r['racers']);
+        $this->assertSame('20261014', $r['page_date_source']);
+        $this->assertSame(3473, array_key_first($r['racers']));
+        $this->assertSame('前回よりは乗った感じはいい。４日間しかないので早めに合わせたい。', $r['racers'][3473]['comments'][0]['text']);
+        $this->assertSame('previous_day', $r['racers'][3473]['comments'][0]['label']);
+    }
 }

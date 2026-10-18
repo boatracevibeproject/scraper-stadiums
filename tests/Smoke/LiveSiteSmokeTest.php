@@ -22,7 +22,8 @@ use Throwable;
  * `--testsuite=Smoke` で毎朝 09:30 JST にだけ実行する。
  *
  * 見るのは「そのソースが保持しているはずの日」である。記述子ごとに、昨日と今日
- * のうち保持が否定されない日を順に見て、bvp/scraper（require-dev）の
+ * のうち、保持が肯定されている日（`covers()` が `true`）か、当日（保持が不明
+ * でも当日扱い）だけを順に見て、bvp/scraper（require-dev）の
  * scrapeStadium() でその日に開催していた対応場を選ぶ。推測で場を選ばないのは、
  * 非開催と URL 移動を区別するためである。開催していたと分かっている場で 4xx
  * や空の結果が返ったら、それが URL 移動・テンプレート変更の検知口なので失敗に
@@ -57,7 +58,7 @@ final class LiveSiteSmokeTest extends TestCase
             $target = null;
 
             foreach ($candidates as $date) {
-                if ($descriptor->archive->covers($date, $today) === false) {
+                if ($descriptor->archive->covers($date, $today) !== true && !$date->isSameDay($today)) {
                     continue;
                 }
 

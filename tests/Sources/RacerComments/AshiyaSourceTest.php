@@ -91,4 +91,13 @@ final class AshiyaSourceTest extends TestCase
         $this->assertSame('2026-10-02', $r['page_date']);
         $this->assertNull($this->source([AshiyaSource::URL => 'ashiya-20261018-month-span.html'])->scrapeDay(Carbon::parse('2026-09-02'), 21));
     }
+
+    public function testKeepsARacerWithoutCommentWithAnEmptyList(): void
+    {
+        $r = $this->source([AshiyaSource::URL => 'ashiya-20261018-empty-comment.html'])->scrapeDay(Carbon::parse('2026-10-18'), 21);
+
+        $this->assertNotNull($r);
+        $this->assertCount(41, $r['racers']);
+        $this->assertSame([], $r['racers'][3268]['comments']);
+    }
 }

@@ -110,7 +110,8 @@ final class HttpBrowserFactory
      * timeout — without giving up the UA spoofing above. Symfony's default
      * client times out at `default_socket_timeout` (60s on most builds) and
      * has no `max_duration` cap at all, so a hung boatrace.jp response blocks
-     * for a minute per attempt, and {@see \BVP\Scraper\Stadiums\Retry\RetryPolicy}
+     * for a minute per attempt. The default client built here therefore sets
+     * `timeout` 10 / `max_duration` 30, and {@see \BVP\Scraper\Stadiums\Retry\RetryPolicy}
      * multiplies that by its attempt count. A batch caller sweeping a full
      * day's grid should pass a client with explicit `timeout`/`max_duration`
      * rather than inherit that.

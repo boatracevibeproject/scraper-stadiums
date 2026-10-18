@@ -94,6 +94,10 @@ final class OmuraSource implements RacerCommentSource
             return null;
         }
 
+        if ($crawler->filter('#tblcomment tr:has(td)')->count() === 0) {
+            return null;
+        }
+
         $racers = $this->racers($crawler);
 
         if ($racers === []) {

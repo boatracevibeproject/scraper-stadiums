@@ -76,9 +76,24 @@ $scraper->sources(Kind::RacerComments);        // list<SourceDescriptor>（全�
 
 `Scraper` のコンストラクタは、すべて省略可能な 4 つの引数 `httpBrowser` / `rateLimiter` / `retryPolicy` / `registry` を取ります。レート制御は実際に叩く URL のホストごとです。
 
+- 既定のホスト別の呼び出し間隔は 3.0 秒（下限 1.0 秒）です。変えるときは `rateLimiter` 引数に `new HostRateLimiter(5.0)` のように渡します。
 - 対応するソースが無い場を渡すと `UnsupportedSourceException` を投げます（再試行しません）。
 - `scrapeRacerComments()` と `supports()` は、場番号が 1〜24 の範囲外なら `ValueError` を投げます（`sources()` は場番号を検証しません）。
 - `$date` は Carbon 対応の日付文字列または Carbon インスタンスです。
+
+### 記述子
+
+`sources()` が返す `SourceDescriptor` は、呼び出し側が自前のスケジュールを組むための情報です。公開フィールドは次のとおりです。
+
+- `key`: ソースのキー
+- `kind`: 種類（`Kind`）
+- `stadiumNumbers`: 対応する場番号のリスト
+- `hosts`: 叩くホストのリスト
+- `archive`: 保持範囲（`Archive`）
+- `liveOnly`: 締切前の窓にしか存在しないか
+- `datedPage`: ページが日付を名乗るか
+
+`Archive::covers($date, $today)` は、その日付が保持範囲に入るかを `true` / `false` で返し、事前に分からないときは `null` を返します。`Archive::label()` は保持範囲の文字列表現です。
 
 ## ソース一覧
 
@@ -136,8 +151,9 @@ $scraper->sources(Kind::RacerComments);        // list<SourceDescriptor>（全�
 | 2xx だがページの骨格が想定と違う、見出し行（列構成）が想定と違う、行はあるのに選手が 1 人も読めない | `UnexpectedPageException`。**再試行しない**（テンプレート変更は待っても直らないため） |
 | 4xx（403 も 404 も。場のサイトでは非公開・非開催・保持範囲外のどれでも返る） | `null`。再試行しない |
 | 唐津の「非開催」表示（`hikaisai`） | `null` |
-| コメントの表が空（唐津・芦屋）、表が無い（芦屋） | `null` |
-| 大村で表が無い、または日付が合うのに選手の行が無い | `UnexpectedPageException`（大村は表が空のページを「無い」とは扱わない） |
+| コメントの表が空（大村・唐津・芦屋）、表が無い（芦屋） | `null` |
+| 表が無い（大村・唐津） | `UnexpectedPageException`（骨格が無いものとして扱う。芦屋だけは `null`） |
+| 大村で、日付が合い表に選手の行はあるのに 1 人も読めない | `UnexpectedPageException` |
 | ページが名乗る日付が無い、または要求と食い違う | `null`。大村は節の外の日付を要求すると最新日を返すため、これで弾く |
 | 唐津の PC 版は `day` を無視して当日を返す | `day` を見る SP 版を入口にしている |
 | 芦屋は当日のみ（`day` を無視する） | 当日以外を要求すると取りに行かずに `null` |
