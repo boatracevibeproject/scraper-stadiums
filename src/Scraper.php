@@ -135,12 +135,22 @@ final class Scraper
     /**
      * @param SourceDescriptor $descriptor
      * @return RacerCommentSource
+     *
+     * @throws UnsupportedSourceException
      */
     private function racerCommentSource(SourceDescriptor $descriptor): RacerCommentSource
     {
         if (!isset($this->racerCommentSources[$descriptor->key])) {
-            /** @var RacerCommentSource $instance */
             $instance = ($descriptor->factory)($this->fetcher);
+
+            if (!$instance instanceof RacerCommentSource) {
+                throw new UnsupportedSourceException(sprintf(
+                    'The factory of source "%s" returned %s instead of a RacerCommentSource.',
+                    $descriptor->key,
+                    $instance::class,
+                ));
+            }
+
             $this->racerCommentSources[$descriptor->key] = $instance;
         }
 

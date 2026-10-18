@@ -53,7 +53,7 @@ final class ScraperTest extends TestCase
         $this->scraper()->scrapeRacerComments('2026-10-18', 1);
     }
 
-    public function testThrowsForAKeyThatDoesNotServeTheStadium(): void
+    public function testThrowsForAnUnregisteredKey(): void
     {
         try {
             $this->scraper()->scrapeRacerComments('2026-10-18', 24, source: 'nope');
@@ -61,6 +61,32 @@ final class ScraperTest extends TestCase
         } catch (UnsupportedSourceException $e) {
             $this->assertStringContainsString('"nope"', $e->getMessage());
             $this->assertStringContainsString('stadium 24', $e->getMessage());
+        }
+    }
+
+    public function testThrowsForARegisteredKeyThatDoesNotServeTheStadium(): void
+    {
+        try {
+            $this->scraper()->scrapeRacerComments('2026-10-18', 1, source: 'a');
+            $this->fail('UnsupportedSourceException was not thrown.');
+        } catch (UnsupportedSourceException $e) {
+            $this->assertStringContainsString('"a"', $e->getMessage());
+            $this->assertStringContainsString('stadium 1', $e->getMessage());
+        }
+    }
+
+    public function testThrowsWhenAFactoryReturnsSomethingElse(): void
+    {
+        $registry = new Registry();
+        $registry->register($this->descriptor('bad', Archive::unknown(), static fn() => new \stdClass()));
+        $scraper = new Scraper(MockBrowser::create([]), new NullRateLimiter(), registry: $registry);
+
+        try {
+            $scraper->scrapeRacerComments('2026-10-18', 24);
+            $this->fail('UnsupportedSourceException was not thrown.');
+        } catch (UnsupportedSourceException $e) {
+            $this->assertStringContainsString('bad', $e->getMessage());
+            $this->assertStringContainsString('stdClass', $e->getMessage());
         }
     }
 
