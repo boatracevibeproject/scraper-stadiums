@@ -1,0 +1,60 @@
+{
+    "name": "bvp/scraper-stadiums",
+    "description": "BVP Scraper Stadiums",
+    "license": "MIT",
+    "type": "library",
+    "keywords": [
+        "boatrace",
+        "library",
+        "scraper"
+    ],
+    "authors": [
+        {
+            "name": "shimomo",
+            "email": "bvp@shimomo.net"
+        }
+    ],
+    "support": {
+        "issues": "https://github.com/boatracevibeproject/scraper-stadiums/issues",
+        "source": "https://github.com/boatracevibeproject/scraper-stadiums"
+    },
+    "require": {
+        "php": "^8.3",
+        "nesbot/carbon": "^2.63 || ^3.0",
+        "symfony/browser-kit": "^7.0 || ^8.0",
+        "symfony/css-selector": "^7.0 || ^8.0",
+        "symfony/http-client": "^7.0 || ^8.0"
+    },
+    "require-dev": {
+        "bvp/scraper": "^12.1",
+        "ergebnis/composer-normalize": "^2.52",
+        "laravel/pint": "^1.30",
+        "phpunit/phpunit": "^12.5.8 || ^13.0",
+        "vimeo/psalm": "^6.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "BVP\\Scraper\\Stadiums\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "BVP\\Scraper\\Stadiums\\Tests\\": "tests/"
+        }
+    },
+    "config": {
+        "allow-plugins": {
+            "ergebnis/composer-normalize": true
+        }
+    },
+    "scripts": {
+        "lint": [
+            "@php vendor/bin/pint --test"
+        ],
+        "lint:fix": [
+            "@php vendor/bin/pint"
+        ],
+        "test": "phpunit"
+    },
+    "$schema": "https://getcomposer.org/schema.json"
+}
