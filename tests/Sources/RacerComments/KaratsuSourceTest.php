@@ -107,4 +107,34 @@ final class KaratsuSourceTest extends TestCase
 
         $this->source([self::URL_18 => 'karatsu-20261018-extra-column.html'])->scrapeDay(Carbon::parse('2026-10-18'), 23);
     }
+
+    public function testKeepsANestedAccentOutOfThePreviousDayComment(): void
+    {
+        $r = $this->source([self::URL_18 => 'karatsu-20261018-nested-accent.html'])->scrapeDay(Carbon::parse('2026-10-18'), 23);
+
+        $this->assertNotNull($r);
+        $this->assertSame([
+            [
+                'label_source' => '前日',
+                'label' => 'previous_day',
+                'text' => 'まだはっきりは分からないけど悪くはなくて普通かな。 /',
+                'time_source' => null,
+                'time' => null,
+            ],
+            [
+                'label_source' => '直前',
+                'label' => 'same_day',
+                'text' => '直前です。',
+                'time_source' => null,
+                'time' => null,
+            ],
+        ], $r['racers'][3415]['comments']);
+    }
+
+    public function testThrowsWhenTheTableIsGoneOnARaceDay(): void
+    {
+        $this->expectException(UnexpectedPageException::class);
+
+        $this->source([self::URL_18 => 'karatsu-20261018-no-table.html'])->scrapeDay(Carbon::parse('2026-10-18'), 23);
+    }
 }

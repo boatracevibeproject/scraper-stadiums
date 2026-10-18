@@ -81,6 +81,10 @@ final class KaratsuSource implements RacerCommentSource
             return null;
         }
 
+        if ($crawler->filter('table.com-table01')->count() === 0) {
+            throw new UnexpectedPageException('The comment table is gone: ' . $url);
+        }
+
         if ($crawler->filter(self::ROWS)->count() === 0) {
             return null;
         }
@@ -206,24 +210,29 @@ final class KaratsuSource implements RacerCommentSource
         $comments = [];
         $previousDayRead = false;
 
+        $root = $cell->getNode(0);
+
         foreach ($cell->filter('*') as $node) {
             $class = $node instanceof \DOMElement ? $node->getAttribute('class') : '';
             $accent = str_contains($class, 'u-accent');
             $isComment = $node->nodeName === 'p' && in_array('zComment', preg_split('/\s+/', $class) ?: [], true);
 
             if ($accent) {
+                if ($this->hasAccentAncestor($node, $root)) {
+                    continue;
+                }
+
                 $label = ['直前', 'same_day'];
+                $html = (new Crawler($node))->html();
             } elseif ($isComment && !$previousDayRead) {
                 $label = ['前日', 'previous_day'];
+                $html = $this->htmlWithoutAccent($node);
+                $previousDayRead = true;
             } else {
                 continue;
             }
 
-            $text = Normalizer::multiline((new Crawler($node))->html());
-
-            if (!$accent) {
-                $previousDayRead = true;
-            }
+            $text = Normalizer::multiline($html);
 
             if ($text === '') {
                 continue;
@@ -239,5 +248,52 @@ final class KaratsuSource implements RacerCommentSource
         }
 
         return $comments;
+    }
+
+    /**
+     * @param \DOMNode $node
+     * @param ?\DOMNode $root
+     * @return bool
+     */
+    private function hasAccentAncestor(\DOMNode $node, ?\DOMNode $root): bool
+    {
+        for ($parent = $node->parentNode; $parent !== null && ($root === null || !$parent->isSameNode($root)); $parent = $parent->parentNode) {
+            if ($parent instanceof \DOMElement && str_contains($parent->getAttribute('class'), 'u-accent')) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    /**
+     * @param \DOMNode $node
+     * @return string
+     */
+    private function htmlWithoutAccent(\DOMNode $node): string
+    {
+        $copy = $node->cloneNode(true);
+
+        if (!$copy instanceof \DOMElement) {
+            return '';
+        }
+
+        $doomed = [];
+
+        $descendants = $copy->getElementsByTagName('*');
+
+        for ($i = 0; $i < $descendants->length; $i++) {
+            $child = $descendants->item($i);
+
+            if ($child instanceof \DOMElement && str_contains($child->getAttribute('class'), 'u-accent')) {
+                $doomed[] = $child;
+            }
+        }
+
+        foreach ($doomed as $child) {
+            $child->parentNode?->removeChild($child);
+        }
+
+        return (new Crawler($copy))->html();
     }
 }
