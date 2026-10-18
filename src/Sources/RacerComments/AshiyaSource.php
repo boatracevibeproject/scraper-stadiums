@@ -90,14 +90,18 @@ final class AshiyaSource implements RacerCommentSource
             throw new UnexpectedPageException('The column layout has changed: ' . $url);
         }
 
-        $month = $crawler->filter('dt.month');
-        $day = $crawler->filter('dd.day.current span.item_day');
-
-        if ($month->count() === 0 || $day->count() === 0) {
+        if ($crawler->filter(self::ROWS)->count() === 0) {
             return null;
         }
 
-        $monthText = Normalizer::text($month->first()->text('', false));
+        $day = $crawler->filter('dd.day.current span.item_day');
+        $month = $this->currentMonth($crawler);
+
+        if ($month === null || $day->count() === 0) {
+            return null;
+        }
+
+        $monthText = Normalizer::text($month);
         $dayText = Normalizer::text($day->first()->text('', false));
 
         if (
@@ -132,6 +136,31 @@ final class AshiyaSource implements RacerCommentSource
             'page_date' => $pageDate,
             'racers' => $racers,
         ];
+    }
+
+    /**
+     * @param \Symfony\Component\DomCrawler\Crawler $crawler
+     * @return ?string
+     */
+    private function currentMonth(Crawler $crawler): ?string
+    {
+        $current = $crawler->filter('dd.day.current');
+
+        if ($current->count() === 0) {
+            return null;
+        }
+
+        for ($node = $current->getNode(0)?->previousSibling; $node !== null; $node = $node->previousSibling) {
+            if (
+                $node instanceof \DOMElement
+                && $node->nodeName === 'dt'
+                && in_array('month', preg_split('/\s+/', $node->getAttribute('class')) ?: [], true)
+            ) {
+                return $node->textContent;
+            }
+        }
+
+        return null;
     }
 
     /**

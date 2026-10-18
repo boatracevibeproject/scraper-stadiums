@@ -76,4 +76,19 @@ final class AshiyaSourceTest extends TestCase
 
         $this->source([AshiyaSource::URL => 'ashiya-20261018-extra-column.html'])->scrapeDay(Carbon::parse('2026-10-18'), 21);
     }
+
+    public function testReturnsNullWhenTheTableBodyIsEmpty(): void
+    {
+        $this->assertNull($this->source([AshiyaSource::URL => 'ashiya-20261018-empty-body.html'])->scrapeDay(Carbon::parse('2026-10-18'), 21));
+    }
+
+    public function testPairsTheCurrentDayWithItsOwnMonthWhenTheMeetingSpansMonths(): void
+    {
+        $r = $this->source([AshiyaSource::URL => 'ashiya-20261018-month-span.html'])->scrapeDay(Carbon::parse('2026-10-02'), 21);
+
+        $this->assertNotNull($r);
+        $this->assertSame('10/2', $r['page_date_source']);
+        $this->assertSame('2026-10-02', $r['page_date']);
+        $this->assertNull($this->source([AshiyaSource::URL => 'ashiya-20261018-month-span.html'])->scrapeDay(Carbon::parse('2026-09-02'), 21));
+    }
 }
