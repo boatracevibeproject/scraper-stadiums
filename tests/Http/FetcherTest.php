@@ -13,6 +13,7 @@ use PHPUnit\Framework\TestCase;
 use Symfony\Component\BrowserKit\HttpBrowser;
 use Symfony\Component\HttpClient\MockHttpClient;
 use Symfony\Component\HttpClient\Response\MockResponse;
+use Symfony\Contracts\HttpClient\Exception\TransportExceptionInterface;
 
 /**
  * @author shimomo
@@ -62,6 +63,25 @@ final class FetcherTest extends TestCase
         } catch (UnexpectedPageException $exception) {
             $this->assertStringContainsString('500', $exception->getMessage());
             $this->assertStringContainsString('https://www.example.jp/page', $exception->getMessage());
+        }
+
+        $this->assertSame(2, $client->getRequestsCount());
+    }
+
+    public function testWrapsTransportFailuresAndRetriesThem(): void
+    {
+        $client = new MockHttpClient([
+            new MockResponse('', ['error' => 'simulated connection failure']),
+            new MockResponse('', ['error' => 'simulated connection failure']),
+        ]);
+
+        try {
+            $this->fetcher($client, $this->spy())->get('https://www.example.jp/page');
+            $this->fail('UnexpectedPageException was not thrown.');
+        } catch (UnexpectedPageException $exception) {
+            $this->assertStringContainsString('https://www.example.jp/page', $exception->getMessage());
+            $this->assertStringContainsString('simulated connection failure', $exception->getMessage());
+            $this->assertInstanceOf(TransportExceptionInterface::class, $exception->getPrevious());
         }
 
         $this->assertSame(2, $client->getRequestsCount());

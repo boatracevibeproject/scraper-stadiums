@@ -10,6 +10,7 @@ use BVP\Scraper\Stadiums\Retry\RetryPolicy;
 use InvalidArgumentException;
 use Symfony\Component\BrowserKit\HttpBrowser;
 use Symfony\Component\DomCrawler\Crawler;
+use Symfony\Contracts\HttpClient\Exception\TransportExceptionInterface;
 
 /**
  * @author shimomo
@@ -30,7 +31,7 @@ final class Fetcher
 
     /**
      * Fetches $url and returns a Crawler on 2xx, null on 4xx.
-     * 5xx and transport failures are retried, then thrown.
+     * 5xx and transport failures are retried, then thrown as UnexpectedPageException.
      *
      * @param string $url
      * @return ?\Symfony\Component\DomCrawler\Crawler
@@ -52,7 +53,16 @@ final class Fetcher
             $this->rateLimiter->throttle($host);
             $this->httpBrowser->getCookieJar()->clear();
 
-            $crawler = $this->httpBrowser->request('GET', $url);
+            try {
+                $crawler = $this->httpBrowser->request('GET', $url);
+            } catch (TransportExceptionInterface $exception) {
+                throw new UnexpectedPageException(
+                    'Transport failure for ' . $url . ': ' . $exception->getMessage(),
+                    0,
+                    $exception,
+                );
+            }
+
             $status = $this->httpBrowser->getInternalResponse()->getStatusCode();
 
             if ($status >= 500) {

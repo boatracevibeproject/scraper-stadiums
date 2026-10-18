@@ -42,6 +42,16 @@ composer require bvp/scraper-stadiums
 
 ## ⚡ Usage
 
+### サポートメソッド一覧
+
+| メソッド | 説明 | 引数 |
+|---|---|---|
+| `scrapeRacerComments($date, $stadiumNumber, $source = null)` | 選手コメントを 1 日ぶん取得。返り値は下記のレスポンス形式の配列、または `null` | `$date` : Carbon 対応日付文字列または Carbon インスタンス<br>`$stadiumNumber` : 1〜24<br>`$source` : ソースのキー（省略時はその場の先頭のソース） |
+| `supports($kind, $stadiumNumber)` | その種類のソースがその場にあるか（`bool`） | `$kind` : `Kind::RacerComments`<br>`$stadiumNumber` : 1〜24 |
+| `sources($kind, $stadiumNumber = null)` | 記述子（`SourceDescriptor`）の一覧 | `$kind` : `Kind::RacerComments`<br>`$stadiumNumber` : 省略時は全ソース |
+
+### 基本的な使い方
+
 ```php
 <?php
 
@@ -67,22 +77,23 @@ $scraper->sources(Kind::RacerComments);        // list<SourceDescriptor>（全�
 `Scraper` のコンストラクタは、すべて省略可能な 4 つの引数 `httpBrowser` / `rateLimiter` / `retryPolicy` / `registry` を取ります。レート制御は実際に叩く URL のホストごとです。
 
 - 対応するソースが無い場を渡すと `UnsupportedSourceException` を投げます（再試行しません）。
-- 場番号が 1〜24 の範囲外なら `ValueError` です。
+- `scrapeRacerComments()` と `supports()` は、場番号が 1〜24 の範囲外なら `ValueError` を投げます（`sources()` は場番号を検証しません）。
 - `$date` は Carbon 対応の日付文字列または Carbon インスタンスです。
 
 ## ソース一覧
 
 この表は `Registry::default()` の記述子と各ソースの実装から起こしています。
 
-| キー | 場 | 入口 URL | 保持 | 日付を名乗るか | コメントの種類と `label` |
-|---|---|---|---|---|---|
-| `omura` | 24 大村 | `https://www.omurakyotei.jp/yosou/comment.php?day={YYYYMMDD}` | 開催中の節のみ | 名乗る | 本文 → `previous_day`<br>赤字（当日の更新）→ `same_day`<br>赤字が「レース後」で始まるもの → `after_race`（`[HH:MM]` の時刻つき） |
-| `karatsu` | 23 唐津 | `https://www.boatrace-karatsu.jp/sp/index.php?page=raceinfo-racers_comment&day={YYYYMMDD}` | 未測定 | 名乗る | 前日 → `previous_day`（`label_source` は「前日」）<br>直前 → `same_day`（`label_source` は「直前」） |
-| `ashiya` | 21 芦屋 | `https://www.boatrace-ashiya.com/modules/raceinfo/?page=index_racers_comment` | 当日のみ | 名乗る | `previous_day` のみ（ページの注記「コメントは前日のものになります」による。`label_source` は `null`） |
+| キー | 場 | 入口 URL | 保持 | ライブ限定 | 日付を名乗るか | コメントの種類と `label` |
+|---|---|---|---|---|---|---|
+| `omura` | 24 大村 | `https://www.omurakyotei.jp/yosou/comment.php?day={YYYYMMDD}` | 開催中の節のみ | いいえ | 名乗る | 本文 → `previous_day`<br>赤字（当日の更新）→ `same_day`<br>赤字が「レース後」で始まり、末尾に `[HH:MM]` の時刻があるもの → `after_race`<br>（`same_day` も、末尾に `[HH:MM]` があれば `time` に入る。「レース後」で始まっても時刻が無ければ `same_day`） |
+| `karatsu` | 23 唐津 | `https://www.boatrace-karatsu.jp/sp/index.php?page=raceinfo-racers_comment&day={YYYYMMDD}` | 未測定 | いいえ | 名乗る | 前日 → `previous_day`（`label_source` は「前日」）<br>直前 → `same_day`（`label_source` は「直前」） |
+| `ashiya` | 21 芦屋 | `https://www.boatrace-ashiya.com/modules/raceinfo/?page=index_racers_comment` | 当日のみ | いいえ | 名乗る | `previous_day` のみ（常にこの値。公式サイトの注記「コメントは前日のものになります」に基づく固定値で、`label_source` は `null`） |
 
+- 「ライブ限定」は、締切前の窓にしか存在しないかどうかです。3 ソースとも「いいえ」です。
 - 「保持」は `Archive::label()` の文字列です。「開催中の節のみ」と「未測定」は、その日付を要求して意味があるか事前には分からないため、実際に取りに行きます。「当日のみ」のソースは、当日以外の日付では取りに行かずに `null` を返します。
 - 大村と唐津の `day` はクエリに入れる日付で、芦屋の入口 URL に日付は入りません。
-- 3 ソースとも、ページが自分の日付を名乗っていて、要求した日付と食い違うときは `null` を返します（`page_date` / `page_date_source` に突合した値が入ります）。
+- 3 ソースとも、ページが自分の日付を名乗っていて、要求した日付と食い違うときは `null` を返します。返り値が `null` でないとき、`page_date` / `page_date_source` に突合したページ側の日付が入ります。
 - 大村と唐津はモーター評価も載せていますが、現在の版では読みません。
 
 ## レスポンス形式
@@ -121,16 +132,18 @@ $scraper->sources(Kind::RacerComments);        // list<SourceDescriptor>（全�
 
 | 状況 | 振る舞い |
 |---|---|
-| 接続失敗、5xx、2xx だがページの骨格が想定と違う（テンプレート変更・メンテナンス・エラーページ） | `UnexpectedPageException`（`RuntimeException`）を投げる。リトライを使い切ったら呼び出し側へ伝播する |
+| 接続失敗、5xx | `UnexpectedPageException`（`RuntimeException`）。リトライを使い切るまで再試行し、尽きたら呼び出し側へ伝播する（接続失敗は `getPrevious()` に元の例外が付く） |
+| 2xx だがページの骨格が想定と違う、見出し行（列構成）が想定と違う、行はあるのに選手が 1 人も読めない | `UnexpectedPageException`。**再試行しない**（テンプレート変更は待っても直らないため） |
 | 4xx（403 も 404 も。場のサイトでは非公開・非開催・保持範囲外のどれでも返る） | `null`。再試行しない |
-| 2xx で骨格は正しいが、その日のデータが無い（「非開催」等のマーカー） | `null` |
-| 2xx でコメントの表が空 | `UnexpectedPageException`（開催日に選手が 0 人であることは無く、テンプレート変更を疑う） |
-| ページが名乗る日付が要求と食い違う | `null`。大村は節の外の日付を要求すると最新日を返すため、これで弾く |
+| 唐津の「非開催」表示（`hikaisai`） | `null` |
+| コメントの表が空（唐津・芦屋）、表が無い（芦屋） | `null` |
+| 大村で表が無い、または日付が合うのに選手の行が無い | `UnexpectedPageException`（大村は表が空のページを「無い」とは扱わない） |
+| ページが名乗る日付が無い、または要求と食い違う | `null`。大村は節の外の日付を要求すると最新日を返すため、これで弾く |
 | 唐津の PC 版は `day` を無視して当日を返す | `day` を見る SP 版を入口にしている |
 | 芦屋は当日のみ（`day` を無視する） | 当日以外を要求すると取りに行かずに `null` |
 | 2xx で骨格は正しく、選手の一部にコメントが無い | 返す。その選手の `comments` は空リスト |
 
-- 各ソースは、ページの骨格を確かめるためのヘッダ（表のヘッダ行）を固定して持ち、それが想定と違えば `UnexpectedPageException` にします。全項目が `null` の配列を返す経路はありません。
+- 各ソースは、ページの骨格と表の見出し行を固定して持ち、想定と違えば `UnexpectedPageException` にします。全項目が `null` の配列を返す経路はありません。
 - **URL の移動や廃止は 4xx になり、ライブラリの中では非開催と区別できません**。これを検知するのは smoke（後述）で、開催していたと分かっている場を叩いて、`null` や空の結果なら失敗にします。
 
 ## ⚠️ Notes
@@ -139,7 +152,7 @@ $scraper->sources(Kind::RacerComments);        // list<SourceDescriptor>（全�
 - **大村**は、開催中の節の外の日付を要求すると、その日付ではなく最新日のページを返します。ページが名乗る日付で弾くため、このライブラリは節の外では `null` を返します。
 - **唐津の直前コメント**の markup は、実ページの完成形を確認できていないため、手で編集した fixture（`tests/fixtures/karatsu-20261018-live.html`）で仮置きしています。実際の直前が載ったページで確かめるまでは、直前の読み取りは推定を含みます。
 - スクレイピング対象のサイトの構造が変更された場合、正しくデータを取得できなくなる可能性があります。通常のテストは固定した fixture を読むため、その検知は smoke が担います。
-- smoke（`vendor/bin/phpunit --testsuite=Smoke`）は、各ソースが保持しているはずの日を実際に叩く唯一のテストで、GitHub Actions で夜間に回します。GitHub のホステッドランナーは日本国外の IP のため、場のサイトに遮断されることがあります。その場合は smoke を手動実行（`workflow_dispatch` のみ）に切り替えます。
+- smoke（`vendor/bin/phpunit --testsuite=Smoke`）は、各ソースが保持しているはずの日を実際に叩く唯一のテストで、GitHub Actions で毎朝 09:30 JST に回します。GitHub のホステッドランナーは日本国外の IP のため、場のサイトに遮断されることがあります。その場合は smoke を手動実行（`workflow_dispatch` のみ）に切り替えます。
 - ライブラリはキャッシュを持ちません。蓄積や再利用が要る場合は、利用側で保存してください。
 - 0.x の間は、返り値の形が変わる変更を minor で行い、この欄に記載します。
 
