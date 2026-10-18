@@ -86,8 +86,10 @@ final readonly class Archive
      */
     public function covers(CarbonInterface $date, ?CarbonInterface $today = null): ?bool
     {
-        $today = CarbonImmutable::instance($today ?? CarbonImmutable::today(self::TIMEZONE))->startOfDay();
-        $date = CarbonImmutable::instance($date)->startOfDay();
+        $today = CarbonImmutable::instance($today ?? CarbonImmutable::today(self::TIMEZONE))
+            ->setTimezone(self::TIMEZONE)
+            ->startOfDay();
+        $date = CarbonImmutable::instance($date)->setTimezone(self::TIMEZONE)->startOfDay();
 
         return match ($this->type) {
             'today_only' => $date->equalTo($today),
