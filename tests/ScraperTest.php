@@ -46,6 +46,17 @@ final class ScraperTest extends TestCase
         $this->assertSame('2026-10-18', $result['date']);
     }
 
+    public function testConvertsTheDateToTokyoBeforeDispatch(): void
+    {
+        $fromCarbon = $this->scraper()->scrapeRacerComments(CarbonImmutable::parse('2026-10-18 20:00:00', 'UTC'), 24);
+        $fromString = $this->scraper()->scrapeRacerComments('2026-10-18T20:00:00Z', 24);
+
+        $this->assertNotNull($fromCarbon);
+        $this->assertNotNull($fromString);
+        $this->assertSame('2026-10-19', $fromCarbon['date']);
+        $this->assertSame('2026-10-19', $fromString['date']);
+    }
+
     public function testThrowsForAStadiumWithoutSource(): void
     {
         $this->expectException(UnsupportedSourceException::class);

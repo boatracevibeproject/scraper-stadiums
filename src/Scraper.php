@@ -70,7 +70,7 @@ final class Scraper
 
         $date = $date instanceof CarbonInterface
             ? CarbonImmutable::instance($date)->setTimezone(self::TIMEZONE)->startOfDay()
-            : CarbonImmutable::parse($date, self::TIMEZONE)->startOfDay();
+            : CarbonImmutable::parse($date, self::TIMEZONE)->setTimezone(self::TIMEZONE)->startOfDay();
 
         $descriptor = $this->resolve($stadiumNumber, $source);
 
