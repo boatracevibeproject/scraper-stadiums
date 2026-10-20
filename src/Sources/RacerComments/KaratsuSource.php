@@ -119,6 +119,7 @@ final class KaratsuSource implements RacerCommentSource
             'stadium_number' => $stadiumNumber,
             'page_date_source' => $pageDateSource,
             'page_date' => $pageDate,
+            'missing_races' => null,
             'racers' => $racers,
         ];
     }

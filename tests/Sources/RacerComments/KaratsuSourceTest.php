@@ -43,6 +43,8 @@ final class KaratsuSourceTest extends TestCase
         $this->assertSame('20261018', $r['page_date_source']);
         $this->assertSame('2026-10-18', $r['page_date']);
         $this->assertSame(1, preg_match('/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$/', $r['fetched_at']));
+        $this->assertArrayHasKey('missing_races', $r);
+        $this->assertNull($r['missing_races']);
         $this->assertCount(50, $r['racers']);
         $this->assertSame(3415, array_key_first($r['racers']));
 

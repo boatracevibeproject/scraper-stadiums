@@ -41,6 +41,8 @@ final class OmuraSourceTest extends TestCase
         $this->assertSame('20261017', $r['page_date_source']);
         $this->assertSame('2026-10-17', $r['page_date']);
         $this->assertSame(1, preg_match('/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$/', $r['fetched_at']));
+        $this->assertArrayHasKey('missing_races', $r);
+        $this->assertNull($r['missing_races']);
         $this->assertCount(42, $r['racers']);
         $this->assertSame(3473, array_key_first($r['racers']));
         $this->assertSame('石川 真二', $r['racers'][3473]['name']);
