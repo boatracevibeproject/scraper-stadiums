@@ -13,18 +13,20 @@ use PHPUnit\Framework\TestCase;
  */
 final class RegistryDefaultTest extends TestCase
 {
-    public function testDefaultRegistryServesTheThreeStadiums(): void
+    public function testDefaultRegistryServesTheFourStadiums(): void
     {
         $registry = Registry::default();
 
         $this->assertSame(
-            ['omura', 'karatsu', 'ashiya'],
+            ['omura', 'karatsu', 'ashiya', 'wakamatsu'],
             array_map(static fn($d) => $d->key, $registry->sourcesFor(Kind::RacerComments)),
         );
         $this->assertSame([24], $registry->sourcesFor(Kind::RacerComments, 24)[0]->stadiumNumbers);
         $karatsu = $registry->find(Kind::RacerComments, 'karatsu');
         $this->assertNotNull($karatsu);
         $this->assertSame('www.boatrace-karatsu.jp', $karatsu->hosts[23]);
+        $this->assertSame('wakamatsu', $registry->sourcesFor(Kind::RacerComments, 20)[0]->key);
+        $this->assertSame('www.wmb.jp', $registry->sourcesFor(Kind::RacerComments, 20)[0]->hosts[20]);
     }
 
     public function testEachCallReturnsANewInstance(): void

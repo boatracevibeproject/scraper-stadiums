@@ -7,6 +7,7 @@ namespace BVP\Scraper\Stadiums;
 use BVP\Scraper\Stadiums\Sources\RacerComments\AshiyaSource;
 use BVP\Scraper\Stadiums\Sources\RacerComments\KaratsuSource;
 use BVP\Scraper\Stadiums\Sources\RacerComments\OmuraSource;
+use BVP\Scraper\Stadiums\Sources\RacerComments\WakamatsuSource;
 use InvalidArgumentException;
 
 /**
@@ -28,6 +29,7 @@ final class Registry
         $registry->register(OmuraSource::descriptor());
         $registry->register(KaratsuSource::descriptor());
         $registry->register(AshiyaSource::descriptor());
+        $registry->register(WakamatsuSource::descriptor());
 
         return $registry;
     }
