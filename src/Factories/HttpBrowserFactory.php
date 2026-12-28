@@ -122,6 +122,11 @@ final class HttpBrowserFactory
      * group or the Sec-Fetch group is enough on its own today; both are sent
      * because a real Chrome sends both.
      *
+     * ⚠Do not add `Connection: keep-alive`. curl does not need it, and where
+     * Symfony falls back to its native client (Windows without a CA file set
+     * for curl) PHP reads a body to the end of the connection: a server that
+     * takes the header at its word leaves every request to time out.
+     *
      * @param array<non-empty-string, non-empty-string> $extraParameters
      * @param ?\Symfony\Contracts\HttpClient\HttpClientInterface $httpClient
      * @return \Symfony\Component\BrowserKit\HttpBrowser
@@ -140,7 +145,6 @@ final class HttpBrowserFactory
                 'image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7',
             'HTTP_ACCEPT_LANGUAGE' => 'ja,en-US;q=0.9,en;q=0.8',
             'HTTP_CACHE_CONTROL' => 'max-age=0',
-            'HTTP_CONNECTION' => 'keep-alive',
             'HTTP_UPGRADE_INSECURE_REQUESTS' => '1',
             'HTTP_SEC_CH_UA' => "\"Google Chrome\";v=\"{$chromeMajorVersion}\", " .
                 "\"Chromium\";v=\"{$chromeMajorVersion}\", \"Not)A;Brand\";v=\"24\"",

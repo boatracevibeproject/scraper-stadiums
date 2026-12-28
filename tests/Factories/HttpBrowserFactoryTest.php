@@ -110,6 +110,15 @@ final class HttpBrowserFactoryTest extends TestCase
         }
     }
 
+    /**
+     * Symfony's native client reads a body to the end of the connection, so
+     * asking for one that stays open leaves every request to time out.
+     */
+    public function testDoesNotAskForTheConnectionToStayOpen(): void
+    {
+        $this->assertSame('', (string) HttpBrowserFactory::create()->getServerParameter('HTTP_CONNECTION'));
+    }
+
     public function testSpoofsTheUserAgentByDefault(): void
     {
         $httpBrowser = HttpBrowserFactory::create();
