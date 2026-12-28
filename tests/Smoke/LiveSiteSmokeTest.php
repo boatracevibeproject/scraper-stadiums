@@ -28,12 +28,16 @@ use Throwable;
  * 非開催と URL 移動を区別するためである。開催していたと分かっている場で 4xx
  * や空の結果が返ったら、それが URL 移動・テンプレート変更の検知口なので失敗に
  * する。逆に、候補日にどの対応場も開催していないソースは失敗ではなく、確認でき
- * なかったものとして扱う（全ソースがそうなら Incomplete）。
+ * なかったものとして扱う（全ソースがそうなら Incomplete）。住之江は一部の節だけが
+ * 対象の企画を読むので、開催していても null が正しいことがある。このソースの null
+ * だけは失敗にせず、確認できなかったものに数える。
  *
  * @author shimomo
  */
 final class LiveSiteSmokeTest extends TestCase
 {
+    private const array SOME_MEETINGS_ONLY = ['suminoe'];
+
     /**
      * @psalm-return void
      *
@@ -95,7 +99,10 @@ final class LiveSiteSmokeTest extends TestCase
                 continue;
             }
 
-            if ($result === null) {
+            if ($result === null && in_array($descriptor->key, self::SOME_MEETINGS_ONLY, true)) {
+                $checked--;
+                $skipped[] = sprintf('%s: skipped (null, the meeting may not be covered)', $descriptor->key);
+            } elseif ($result === null) {
                 $failures[] = sprintf(
                     '%s: %s stadium %d: returned null on a day the stadium was open',
                     $descriptor->key,

@@ -1,0 +1,1148 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title>BOAT RACE 常滑</title>
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="format-detection" content="telephone=no" />
+  <link rel="stylesheet" href="/common_layout/css/color.css?ver=1.0.3" type="text/css">
+  <link rel="stylesheet" href="/resources/assets/css/reset.css?ver=1.0.3" type="text/css">
+  <link rel="stylesheet" href="/resources/assets/css/main.min.css?ver=1.0.3" type="text/css">
+  <link rel="stylesheet" href="/resources/assets/css/common_parts.css?ver=1.0.3" type="text/css">
+  <link rel="stylesheet" href="/resources/assets/css/common08.css?ver=1.0.3" type="text/css">
+  <link rel="stylesheet" href="/modules/yosou/css/yosou.css?ver=1.0.3" type="text/css">
+  <link rel="stylesheet" href="/modules/yosou/css/group-syussou.css?ver=1.0.3" type="text/css">
+  <link rel="stylesheet" href="/modules/yosou/css/group-odds-result.css?ver=1.0.3" type="text/css">
+  <link rel="stylesheet" href="/modules/yosou/css/tokuhayami.css?ver=1.0.3" type="text/css">
+  <link rel="stylesheet" href="/modules/yosou/css/waku10.css?ver=1.0.3" type="text/css">
+  <link rel="stylesheet" href="/modules/yosou/css/group-syussou.css?ver=1.0.3" type="text/css">  <script src="/resources/assets/js/jquery-3.6.0.min.js"></script>
+        <script type="text/javascript">
+            $(function(){
+                $(".tab_race", parent.document).html("<ul class=\"top-tab js-race_tabs\"><li class=\"js-race-num par-tab_li js-tab done\" race=\"1\"><a href=\"javascript:void(0);\" class=\"par-tab_item\" data-race-group=\"race\"><span class=\"par-tab_item_cell\">1R</span></a></li><li class=\"js-race-num par-tab_li js-tab done\" race=\"2\"><a href=\"javascript:void(0);\" class=\"par-tab_item\" data-race-group=\"race\"><span class=\"par-tab_item_cell\">2R</span></a></li><li class=\"js-race-num par-tab_li js-tab done\" race=\"3\"><a href=\"javascript:void(0);\" class=\"par-tab_item\" data-race-group=\"race\"><span class=\"par-tab_item_cell\">3R</span></a></li><li class=\"js-race-num par-tab_li js-tab done\" race=\"4\"><a href=\"javascript:void(0);\" class=\"par-tab_item\" data-race-group=\"race\"><span class=\"par-tab_item_cell\">4R</span></a></li><li class=\"js-race-num par-tab_li js-tab done\" race=\"5\"><a href=\"javascript:void(0);\" class=\"par-tab_item\" data-race-group=\"race\"><span class=\"par-tab_item_cell\">5R</span></a></li><li class=\"js-race-num par-tab_li js-tab done\" race=\"6\"><a href=\"javascript:void(0);\" class=\"par-tab_item\" data-race-group=\"race\"><span class=\"par-tab_item_cell\">6R</span></a></li><li class=\"js-race-num par-tab_li js-tab done\" race=\"7\"><a href=\"javascript:void(0);\" class=\"par-tab_item\" data-race-group=\"race\"><span class=\"par-tab_item_cell\">7R</span></a></li><li class=\"js-race-num par-tab_li js-tab done\" race=\"8\"><a href=\"javascript:void(0);\" class=\"par-tab_item\" data-race-group=\"race\"><span class=\"par-tab_item_cell\">8R</span></a></li><li class=\"js-race-num par-tab_li js-tab done selected\" race=\"9\"><a href=\"javascript:void(0);\" class=\"par-tab_item\" data-race-group=\"race\"><span class=\"par-tab_item_cell\">9R</span></a></li><li class=\"js-race-num par-tab_li js-tab done\" race=\"10\"><a href=\"javascript:void(0);\" class=\"par-tab_item\" data-race-group=\"race\"><span class=\"par-tab_item_cell\">10R</span></a></li><li class=\"js-race-num par-tab_li js-tab done\" race=\"11\"><a href=\"javascript:void(0);\" class=\"par-tab_item\" data-race-group=\"race\"><span class=\"par-tab_item_cell\">11R</span></a></li><li class=\"js-race-num par-tab_li js-tab done\" race=\"12\"><a href=\"javascript:void(0);\" class=\"par-tab_item\" data-race-group=\"race\"><span class=\"par-tab_item_cell\">12R</span></a></li></ul>");
+                $(".js-race-num a", parent.document).on('click', function(){
+                    $(this).parent().siblings().removeClass('selected');
+                    $(this).parent().addClass('selected');
+                    window.parent.setframe();
+                });
+                $(".race_number", parent.document).html("9R");
+                $(".race_title", parent.document).html("一般特選");
+                $(".info_tag_block", parent.document).html("<span class='antei '>安定板使用</span><span class='shukai '>周回短縮</span>");
+                $(".race_deadline", parent.document).html("<dl><dt class=\"raceinfo_dento_title\">締切時刻</dt><dd class=\"raceinfo_dento_time\">締切</dd></dl>");
+                $(".tab_nthday", parent.document).html("<ul class=\"tab_nthday_menu\"><li class=\"tab_nthday_item done\" day=\"20261222\"><a class=\"kako_kaisai\" data-konsetu-day=\"20261222\" href=\"javascript:void(0);\">初　日</a></li></li><li class=\"tab_nthday_item done\" day=\"20261223\"><a class=\"kako_kaisai\" data-konsetu-day=\"20261223\" href=\"javascript:void(0);\">２日目</a></li></li><li class=\"tab_nthday_item done\" day=\"20261224\"><a class=\"kako_kaisai\" data-konsetu-day=\"20261224\" href=\"javascript:void(0);\">３日目</a></li></li><li class=\"tab_nthday_item done\" day=\"20261225\"><a class=\"kako_kaisai\" data-konsetu-day=\"20261225\" href=\"javascript:void(0);\">４日目</a></li></li><li class=\"tab_nthday_item done\" day=\"20261226\"><a class=\"kako_kaisai\" data-konsetu-day=\"20261226\" href=\"javascript:void(0);\">５日目</a></li></li><li class=\"tab_nthday_item done current\" day=\"20261227\"><a class=\"kako_kaisai\" data-konsetu-day=\"20261227\" href=\"javascript:void(0);\">最終日</a></li></li></ul>");
+
+                $(".js-direction", parent.document).attr('data-direction','12');
+                $(".js-weather", parent.document).html('晴れ');
+                $(".js-dir", parent.document).html('西<br>（向い風）');
+                $(".js-wind_speed", parent.document).html('6m');
+                $(".js-wave_height", parent.document).html('4cm');
+                $(".js-air_temp", parent.document).html('5.0℃');
+                $(".js-water_temp", parent.document).html('10.0℃');
+            });
+        </script></head>
+<body class="in_frame_body">
+    <div class="in_iframe">
+<div class ="yosou-content">
+    <div class="js-sub_tabs sub-tabs">
+	<ul>
+		<li class="kako_sub_list link" data-kind="0"><a href="javascript:void(0)" data-kind="0" data-day="20261227" data-race="9" >選手成績</a></li>
+		<li class="kako_sub_list link selected" data-kind="1"><a href="javascript:void(0)" data-kind="1" data-day="20261227" data-race="9" >選手コメント</a></li>
+		<li class="kako_sub_list link" data-kind="2"><a href="javascript:void(0)" data-kind="2" data-day="20261227" data-race="9" >節間成績</a></li>
+		<li class="kako_sub_list link" data-kind="3"><a href="javascript:void(0)" data-kind="3" data-day="20261227" data-race="9" >全国成績過去3節</a></li>
+		<li class="kako_sub_list link" data-kind="4"><a href="javascript:void(0)" data-kind="4" data-day="20261227" data-race="9" >当地成績過去3節</a></li>
+		<li class="kako_sub_list link second-of-type" data-kind="5"><a href="javascript:void(0)" data-kind="5" data-day="20261227" data-race="9" >枠番別過去10走</a></li>
+		<li class="kako_sub_list link" data-kind="6"><a href="javascript:void(0)" data-kind="6" data-day="20261227" data-race="9" >得点率早見</a></li>
+	</ul>
+</div>    	<script type="text/javascript" src="/modules/yosou/js/simple-light-box.js"></script>
+	<script src="/modules/yosou/js/iframeLink.js"></script>
+	<script>
+		function setRace( RaceNumber ){
+			$("#js-tab_race_menu a", window.parent.document).eq(~~RaceNumber-1).trigger("click");
+		}
+	</script>	
+	<div class='category-syussou-comment'>
+						<table class="par-table01 group syussou-comment">
+
+					<thead>
+
+						<tr>
+
+							<th class ="col2 head_waku">枠</th>
+
+							<th class ="col3 head_player"><span class="head_player__toban">級別/登録番号</span><span class="head_player__racer">選手名</span><span class="head_player__shibu">支部/出身地/年齢</span></th>
+
+							<th class ="col10" colspan='2'>選手コメント</th>
+
+							<th class ="col11">過去</th>
+
+						</tr>
+
+					</thead>
+
+					
+				<tbody>
+
+<tr class='tei_sub_color1'>
+<td class='col2 waku tei_color1' rowspan='2'>1</td>
+<td class='col3' rowspan='2'><div class='com-racer-block'><div class='com-racer-img'><span style='background-image: url(/uploads/cdn/kao/faceimg/Face34058.jpg?d=20261229);'></span></div><!----><ul class='com-racer-info'><li class='com-toban'><span class='par-ico_kyubetu col-kyu_A1'>A1</span>/4058</li><li class='com-rname'><a href='https://www.boatrace.jp/owpc/pc/data/racersearch/profile?toban=4058' target='_blank'>野末　　智一</a></li><li class='com-subinfo'>静　岡/静　岡/47</li></ul></div></td>
+<td class='comment-table01 tag'>
+							<span class='par-ico_comment_tag col-comment_tag_red'>記者</span>
+						 </td>
+						 <td class='comment-table01 comment'>
+							特訓後、姿を見なかった。足はバランス型で中堅。上位とは差がある感じ。インなら逃げ切れそうではある。<br>
+						 </td>
+						 </td>
+<td class='col11' rowspan='2'>
+						  	<div class='comment_history'>
+<a href='javascript:void(0);' class='js-lightbox-btn history_link'></a>
+<div class='js-lightbox-target' style='display: none;'>
+<div class='modal_content history_content'>
+<h3 class='ttl-history u-mb_20'>野末　　智一選手のコメント履歴</h3>
+<table class='par-table01 normal history'>
+
+							<tbody>
+
+								<tr>
+<th class='col1' rowspan = 2>
+									<div class='date_area'>
+										<div class='date'>2026/12/27</div>
+										<div class='nthDay'>最終日</div>
+									</div>
+								</th>
+<td class='col2' >
+									<div class='comment_area'>
+										<span class='par-ico_comment_tag col-comment_tag_red'>記者</span>
+										<p>特訓後、姿を見なかった。足はバランス型で中堅。上位とは差がある感じ。インなら逃げ切れそうではある。<br></p>
+									</div>	
+								</td>
+</tr>
+<tr>
+<td class='col2' >
+									<div class='comment_area'>
+										<span class='par-ico_comment_tag col-comment_tag_green'>前日</span>
+										<p>変わらずですね。やっぱり足はもう少し欲しい。回り足の一瞬はそんなに悪くないけど、全体的に苦しいです。でも、もうこのままいくつもりです。</p>
+									</div>
+								</td>
+</tr>
+<tr>
+<th class='col1' rowspan = 2>
+									<div class='date_area'>
+										<div class='date'>2026/12/26</div>
+										<div class='nthDay'>５日目</div>
+									</div>
+								</th>
+<td class='col2' >
+									<div class='comment_area'>
+										<span class='par-ico_comment_tag col-comment_tag_orange'>直前</span>
+										<p>（特訓後）やっぱり普通くらいで威張れることはないですね。特訓でも今のメンバーでは差はあまりなかったような気がします。</p>
+									</div>	
+								</td>
+</tr>
+<tr>
+<td class='col2' >
+									<div class='comment_area'>
+										<span class='par-ico_comment_tag col-comment_tag_green'>前日</span>
+										<p>やっぱり足は並くらい。いい人とレ―スするとプレッシャーを感じてミスをしてしまう。差はありますね。</p>
+									</div>
+								</td>
+</tr>
+<tr>
+<th class='col1' rowspan = 2>
+									<div class='date_area'>
+										<div class='date'>2026/12/25</div>
+										<div class='nthDay'>４日目</div>
+									</div>
+								</th>
+<td class='col2' >
+									<div class='comment_area'>
+										<span class='par-ico_comment_tag col-comment_tag_orange'>直前</span>
+										<p>（７レース後）良さそうな人と比べるとイマイチですね。普通あるかないかって感じです。序盤の整備でエンジンは多少良くなっていて、なんとか戦えるくらいにはなってます。後半はほぼこのままで行くと思います。</p>
+									</div>	
+								</td>
+</tr>
+<tr>
+<td class='col2' >
+									<div class='comment_area'>
+										<span class='par-ico_comment_tag col-comment_tag_green'>前日</span>
+										<p>初日の厳しかった足を思えば今は普通くらいになっているし、競れる。レ―スはできる。ペラはいつもの形なので気象条件が変わっても対応はできると思います。</p>
+									</div>
+								</td>
+</tr>
+<tr>
+<th class='col1' rowspan = 2>
+									<div class='date_area'>
+										<div class='date'>2026/12/24</div>
+										<div class='nthDay'>３日目</div>
+									</div>
+								</th>
+<td class='col2' >
+									<div class='comment_area'>
+										<span class='par-ico_comment_tag col-comment_tag_orange'>直前</span>
+										<p>（特訓後）２日目に整備をして、部品も交換して足は普通ぐらいになっています。ただ、ペラの調整が合っていないので、そこは調整をします。</p>
+									</div>	
+								</td>
+</tr>
+<tr>
+<td class='col2' >
+									<div class='comment_area'>
+										<span class='par-ico_comment_tag col-comment_tag_green'>前日</span>
+										<p>普通ぐらいですね。強いて言えば最悪からは脱出できた。でも、まだちょっと厳しいです。何とかレースはできるようになったので、あとはペラだけ調整していきます。</p>
+									</div>
+								</td>
+</tr>
+<tr>
+<th class='col1' rowspan = 2>
+									<div class='date_area'>
+										<div class='date'>2026/12/23</div>
+										<div class='nthDay'>２日目</div>
+									</div>
+								</th>
+<td class='col2' >
+									<div class='comment_area'>
+										<span class='par-ico_comment_tag col-comment_tag_orange'>直前</span>
+										<p>（７レース後）ピストンはチャレカで三浦永理さんが換えたのを元に戻して、電気は気になってたので交換した。足は普通くらいかな。全体的に上積みが欲しいのでペラをやります。</p>
+									</div>	
+								</td>
+</tr>
+<tr>
+<td class='col2' >
+									<div class='comment_area'>
+										<span class='par-ico_comment_tag col-comment_tag_red'>記者</span>
+										<p>前半も足負けしたが、後半もインで後手を踏んでまくられた。機力アップが欲しいのは間違いない。</p>
+									</div>
+								</td>
+</tr>
+<tr>
+<th class='col1' rowspan = 2>
+									<div class='date_area'>
+										<div class='date'>2026/12/22</div>
+										<div class='nthDay'>初　日</div>
+									</div>
+								</th>
+<td class='col2' >
+									<div class='comment_area'>
+										<span class='par-ico_comment_tag col-comment_tag_orange'>直前</span>
+										<p>（２レース後）普通くらいですかね。ただ、もう少し全体的に底上げしたいです。ピット離れが少しおかしかったので、そこは改善したいですね。</p>
+									</div>	
+								</td>
+</tr>
+<tr>
+<td class='col2' >
+									<div class='comment_area'>
+										<span class='par-ico_comment_tag col-comment_tag_green'>前日</span>
+										<p>ペラはパパッと叩いていったけど、あまりいい手応えはなかった。普通あればいいかなって感じで、Ｓ練習は余裕ある感じではなかった。整備も考えてることがあるのでひと通りやってみます。</p>
+									</div>
+								</td>
+</tr>
+
+							</tbody>
+
+						</table>
+</div>
+<link rel='stylesheet' href='/modules/yosou/css/simple-light-box.css?ver=1.0.3'></div>
+</div>
+
+						 </td>
+</tr>
+<tr>
+						<td class='comment-table01 tag'>
+							<span class='par-ico_comment_tag col-comment_tag_green'>前日</span>
+						</td>
+						<td class='comment-table01 comment'>
+							変わらずですね。やっぱり足はもう少し欲しい。回り足の一瞬はそんなに悪くないけど、全体的に苦しいです。でも、もうこのままいくつもりです。
+						</td>
+					</tr></tbody>
+
+				<tbody>
+
+<tr class='tei_sub_color2'>
+<td class='col2 waku tei_color2' rowspan='2'>2</td>
+<td class='col3' rowspan='2'><div class='com-racer-block'><div class='com-racer-img'><span style='background-image: url(/uploads/cdn/kao/faceimg/Face33313.jpg?d=20261229);'></span></div><!----><ul class='com-racer-info'><li class='com-toban'><span class='par-ico_kyubetu col-kyu_B1'>B1</span>/3313</li><li class='com-rname'><a href='https://www.boatrace.jp/owpc/pc/data/racersearch/profile?toban=3313' target='_blank'>本吉　　正樹</a></li><li class='com-subinfo'>東　京/東　京/61</li></ul></div></td>
+<td class='comment-table01 tag'>
+							<span class='par-ico_comment_tag col-comment_tag_orange'>直前</span>
+						 </td>
+						 <td class='comment-table01 comment'>
+							（１レース後）本番は水面もそこまで悪くなかったですよ。足は伸び型なのかなぁ。本番は少し控えたらああなったし、Ｓが届いていない。でも、足は悪くない。上手い人が乗れば稼げるエンジンだと思うんですけどね…。
+						 </td>
+						 </td>
+<td class='col11' rowspan='2'>
+						  	<div class='comment_history'>
+<a href='javascript:void(0);' class='js-lightbox-btn history_link'></a>
+<div class='js-lightbox-target' style='display: none;'>
+<div class='modal_content history_content'>
+<h3 class='ttl-history u-mb_20'>本吉　　正樹選手のコメント履歴</h3>
+<table class='par-table01 normal history'>
+
+							<tbody>
+
+								<tr>
+<th class='col1' rowspan = 2>
+									<div class='date_area'>
+										<div class='date'>2026/12/27</div>
+										<div class='nthDay'>最終日</div>
+									</div>
+								</th>
+<td class='col2' >
+									<div class='comment_area'>
+										<span class='par-ico_comment_tag col-comment_tag_orange'>直前</span>
+										<p>（１レース後）本番は水面もそこまで悪くなかったですよ。足は伸び型なのかなぁ。本番は少し控えたらああなったし、Ｓが届いていない。でも、足は悪くない。上手い人が乗れば稼げるエンジンだと思うんですけどね…。</p>
+									</div>	
+								</td>
+</tr>
+<tr>
+<td class='col2' >
+									<div class='comment_area'>
+										<span class='par-ico_comment_tag col-comment_tag_green'>前日</span>
+										<p>気温が下がって、回るようになってペラで少し回転を抑えた。足は変わらずまずまずで、悪くない。</p>
+									</div>
+								</td>
+</tr>
+<tr>
+<th class='col1' rowspan = 2>
+									<div class='date_area'>
+										<div class='date'>2026/12/26</div>
+										<div class='nthDay'>５日目</div>
+									</div>
+								</th>
+<td class='col2' >
+									<div class='comment_area'>
+										<span class='par-ico_comment_tag col-comment_tag_orange'>直前</span>
+										<p>（特訓後）水面は大分落ち着いてきましたね。波立つ感じはなかった。昨日より回ってるので回転抑える風に叩いた。特訓悪くないし、足合わせも分が良かった。あとは板付いたのでピット離れがどうなのかな…。</p>
+									</div>	
+								</td>
+</tr>
+<tr>
+<td class='col2' >
+									<div class='comment_area'>
+										<span class='par-ico_comment_tag col-comment_tag_green'>前日</span>
+										<p>後半は回り過ぎていて、引き波に入ったら出てこれなくなったね。合えば悪くないと思う。しっかり合わせたいね。</p>
+									</div>
+								</td>
+</tr>
+<tr>
+<th class='col1' rowspan = 2>
+									<div class='date_area'>
+										<div class='date'>2026/12/25</div>
+										<div class='nthDay'>４日目</div>
+									</div>
+								</th>
+<td class='col2' >
+									<div class='comment_area'>
+										<span class='par-ico_comment_tag col-comment_tag_orange'>直前</span>
+										<p>（２レース後）雨で湿気があり重い感じがあり、Ｓが遅れてしまいました。でも、走り出せば足は悪くなかったです。</p>
+									</div>	
+								</td>
+</tr>
+<tr>
+<td class='col2' >
+									<div class='comment_area'>
+										<span class='par-ico_comment_tag col-comment_tag_green'>前日</span>
+										<p>安定板がついて重さがあったし、足も乗り心地も良く分からなかった。外れたら、またペラの調整をする。</p>
+									</div>
+								</td>
+</tr>
+<tr>
+<th class='col1' rowspan = 2>
+									<div class='date_area'>
+										<div class='date'>2026/12/24</div>
+										<div class='nthDay'>３日目</div>
+									</div>
+								</th>
+<td class='col2' >
+									<div class='comment_area'>
+										<span class='par-ico_comment_tag col-comment_tag_orange'>直前</span>
+										<p>（特訓後）気温に合わせてペラ調整したぐらいです。特訓はＳが微妙でしたね。風が吹いてきたので…。でも、普通に起きてくる感じはありましたよ。</p>
+									</div>	
+								</td>
+</tr>
+<tr>
+<td class='col2' >
+									<div class='comment_area'>
+										<span class='par-ico_comment_tag col-comment_tag_green'>前日</span>
+										<p>前半滑ってる感じしたので、チルト０でペラもしっかり止める方向でやりました。上手く回れたし、こっちの方がいいですね。僕が逃げられるぐらいだから…。</p>
+									</div>
+								</td>
+</tr>
+<tr>
+<th class='col1' rowspan = 2>
+									<div class='date_area'>
+										<div class='date'>2026/12/23</div>
+										<div class='nthDay'>２日目</div>
+									</div>
+								</th>
+<td class='col2' >
+									<div class='comment_area'>
+										<span class='par-ico_comment_tag col-comment_tag_orange'>直前</span>
+										<p>（特訓後）回転が合っていなかったです。ターンで滑る感じがしました。もうちょっと調整してレ―スに行きます。</p>
+									</div>	
+								</td>
+</tr>
+<tr>
+<td class='col2' >
+									<div class='comment_area'>
+										<span class='par-ico_comment_tag col-comment_tag_green'>前日</span>
+										<p>回りやすいんでそのまま行きました。足は悪くは感じていません。気温に合わせてペラの微調整ぐらいでいい。展示では追い風で届くなと思っていたけど、本番は向かいに。アジャストしてしまいました。</p>
+									</div>
+								</td>
+</tr>
+<tr>
+<th class='col1' rowspan = 2>
+									<div class='date_area'>
+										<div class='date'>2026/12/22</div>
+										<div class='nthDay'>初　日</div>
+									</div>
+								</th>
+<td class='col2' >
+									<div class='comment_area'>
+										<span class='par-ico_comment_tag col-comment_tag_orange'>直前</span>
+										<p>（特訓後）ペラは昨日からやってない。どうかん？回りやすかったし、直線も下がる感じはなかった気がします。ペラは触りたい気はするけど、一回レースしてみます。</p>
+									</div>	
+								</td>
+</tr>
+<tr>
+<td class='col2' >
+									<div class='comment_area'>
+										<span class='par-ico_comment_tag col-comment_tag_green'>前日</span>
+										<p>普通くらいかな。下がるとかはなかった。ペラはそのままで行った。また乗ってから調整は考える。</p>
+									</div>
+								</td>
+</tr>
+
+							</tbody>
+
+						</table>
+</div>
+<link rel='stylesheet' href='/modules/yosou/css/simple-light-box.css?ver=1.0.3'></div>
+</div>
+
+						 </td>
+</tr>
+<tr>
+						<td class='comment-table01 tag'>
+							<span class='par-ico_comment_tag col-comment_tag_green'>前日</span>
+						</td>
+						<td class='comment-table01 comment'>
+							気温が下がって、回るようになってペラで少し回転を抑えた。足は変わらずまずまずで、悪くない。
+						</td>
+					</tr></tbody>
+
+				<tbody>
+
+<tr class='tei_sub_color3'>
+<td class='col2 waku tei_color3' rowspan='2'>3</td>
+<td class='col3' rowspan='2'><div class='com-racer-block'><div class='com-racer-img'><span style='background-image: url(/uploads/cdn/kao/faceimg/Face33406.jpg?d=20261229);'></span></div><!----><ul class='com-racer-info'><li class='com-toban'><span class='par-ico_kyubetu col-kyu_B1'>B1</span>/3406</li><li class='com-rname'><a href='https://www.boatrace.jp/owpc/pc/data/racersearch/profile?toban=3406' target='_blank'>中里　　英夫</a></li><li class='com-subinfo'>群　馬/栃　木/58</li></ul></div></td>
+<td class='comment-table01 tag'>
+							<span class='par-ico_comment_tag col-comment_tag_orange'>直前</span>
+						 </td>
+						 <td class='comment-table01 comment'>
+							（４レース後）ここまで部品交換など色々やって、足は普通ぐらいですかね。ただ、今のレースでは、差した感じがあまり良くなかったです。一度、ステバーを点検してみます。
+						 </td>
+						 </td>
+<td class='col11' rowspan='2'>
+						  	<div class='comment_history'>
+<a href='javascript:void(0);' class='js-lightbox-btn history_link'></a>
+<div class='js-lightbox-target' style='display: none;'>
+<div class='modal_content history_content'>
+<h3 class='ttl-history u-mb_20'>中里　　英夫選手のコメント履歴</h3>
+<table class='par-table01 normal history'>
+
+							<tbody>
+
+								<tr>
+<th class='col1' rowspan = 2>
+									<div class='date_area'>
+										<div class='date'>2026/12/27</div>
+										<div class='nthDay'>最終日</div>
+									</div>
+								</th>
+<td class='col2' >
+									<div class='comment_area'>
+										<span class='par-ico_comment_tag col-comment_tag_orange'>直前</span>
+										<p>（４レース後）ここまで部品交換など色々やって、足は普通ぐらいですかね。ただ、今のレースでは、差した感じがあまり良くなかったです。一度、ステバーを点検してみます。</p>
+									</div>	
+								</td>
+</tr>
+<tr>
+<td class='col2' >
+									<div class='comment_area'>
+										<span class='par-ico_comment_tag col-comment_tag_green'>前日</span>
+										<p>普通あるのかな。セット交換する前の方が良かったかもしれない。行き足とかが弱い。</p>
+									</div>
+								</td>
+</tr>
+<tr>
+<th class='col1' rowspan = 2>
+									<div class='date_area'>
+										<div class='date'>2026/12/26</div>
+										<div class='nthDay'>５日目</div>
+									</div>
+								</th>
+<td class='col2' >
+									<div class='comment_area'>
+										<span class='par-ico_comment_tag col-comment_tag_orange'>直前</span>
+										<p>（５レース後）昨日の部品交換は行き足が良くなくて、そのセット交換は戻しまた。安定板がついても変わっていないです。足は良くないです。</p>
+									</div>	
+								</td>
+</tr>
+<tr>
+<td class='col2' >
+									<div class='comment_area'>
+										<span class='par-ico_comment_tag col-comment_tag_green'>前日</span>
+										<p>前半で部品のセット交換をしたが、足は悪かった。後半はペラだけやって足は少しマシだった。ピット離れや行き足が良くないので、また何か考える。</p>
+									</div>
+								</td>
+</tr>
+<tr>
+<th class='col1' rowspan = 2>
+									<div class='date_area'>
+										<div class='date'>2026/12/25</div>
+										<div class='nthDay'>４日目</div>
+									</div>
+								</th>
+<td class='col2' >
+									<div class='comment_area'>
+										<span class='par-ico_comment_tag col-comment_tag_orange'>直前</span>
+										<p>（特訓後）整備したけど、全然ダメでしたね。ピットでの回転も上がらなくなったし、どうしようって感じです。レース後はペラしかできなかった。</p>
+									</div>	
+								</td>
+</tr>
+<tr>
+<td class='col2' >
+									<div class='comment_area'>
+										<span class='par-ico_comment_tag col-comment_tag_green'>前日</span>
+										<p>なんか全然進んでいなかった。横に滑る感じもあったし…。ちょっと整備も考えたいと思います。</p>
+									</div>
+								</td>
+</tr>
+<tr>
+<th class='col1' rowspan = 2>
+									<div class='date_area'>
+										<div class='date'>2026/12/24</div>
+										<div class='nthDay'>３日目</div>
+									</div>
+								</th>
+<td class='col2' >
+									<div class='comment_area'>
+										<span class='par-ico_comment_tag col-comment_tag_orange'>直前</span>
+										<p>（特訓後）キャリアボデーを交換して、足は少し上向いている感触です。レースを重ねて、また違和感があったら整備をします。そこまでは、ペラの調整で行きます。</p>
+									</div>	
+								</td>
+</tr>
+<tr>
+<td class='col2' >
+									<div class='comment_area'>
+										<span class='par-ico_comment_tag col-comment_tag_green'>前日</span>
+										<p>キャリアボデーを換えて試運転では良かったが、本番では悪い方に出た。自分が調整に迷っている分、うまくいかない。現状回転が合ってなくていい感触はない。</p>
+									</div>
+								</td>
+</tr>
+<tr>
+<th class='col1' rowspan = 2>
+									<div class='date_area'>
+										<div class='date'>2026/12/23</div>
+										<div class='nthDay'>２日目</div>
+									</div>
+								</th>
+<td class='col2' >
+									<div class='comment_area'>
+										<span class='par-ico_comment_tag col-comment_tag_orange'>直前</span>
+										<p>（５レース後）エンジン勝率（２０％）の感じが出てきたかもしれない。前半はブレーキが利かなかったし、行き足自体も悪くなってたかも。終わってキャリボを換えました。いい方向に行ってくれるといいんですが。</p>
+									</div>	
+								</td>
+</tr>
+<tr>
+<td class='col2' >
+									<div class='comment_area'>
+										<span class='par-ico_comment_tag col-comment_tag_green'>前日</span>
+										<p>自分のターンの仕方もあるけど、１号艇だけどタイムは一応出たし…。ホントに悪かったらタイムも出ないし、20％だからってそんなにバタバタしなくていいのかな。</p>
+									</div>
+								</td>
+</tr>
+<tr>
+<th class='col1' rowspan = 2>
+									<div class='date_area'>
+										<div class='date'>2026/12/22</div>
+										<div class='nthDay'>初　日</div>
+									</div>
+								</th>
+<td class='col2' >
+									<div class='comment_area'>
+										<span class='par-ico_comment_tag col-comment_tag_orange'>直前</span>
+										<p>（特訓後）足は水準くらいは行っていると思うんですけどね。とりあえずこのままレ―スにいってみます。それからどうするか考えます。</p>
+									</div>	
+								</td>
+</tr>
+<tr>
+<td class='col2' >
+									<div class='comment_area'>
+										<span class='par-ico_comment_tag col-comment_tag_green'>前日</span>
+										<p>数字がないエンジンなので、不安。でも、スリットではそこまで下がる事はなかったかな。あとはレ―スしてみないと分からない。</p>
+									</div>
+								</td>
+</tr>
+
+							</tbody>
+
+						</table>
+</div>
+<link rel='stylesheet' href='/modules/yosou/css/simple-light-box.css?ver=1.0.3'></div>
+</div>
+
+						 </td>
+</tr>
+<tr>
+						<td class='comment-table01 tag'>
+							<span class='par-ico_comment_tag col-comment_tag_green'>前日</span>
+						</td>
+						<td class='comment-table01 comment'>
+							普通あるのかな。セット交換する前の方が良かったかもしれない。行き足とかが弱い。
+						</td>
+					</tr></tbody>
+
+				<tbody>
+
+<tr class='tei_sub_color4'>
+<td class='col2 waku tei_color4' rowspan='2'>4</td>
+<td class='col3' rowspan='2'><div class='com-racer-block'><div class='com-racer-img'><span style='background-image: url(/uploads/cdn/kao/faceimg/Face33302.jpg?d=20261229);'></span></div><!----><ul class='com-racer-info'><li class='com-toban'><span class='par-ico_kyubetu col-kyu_B1'>B1</span>/3302<img class='ico-lady' src='/cdn/sp/images/common/ico_ladies.svg' alt='女子戦'></li><li class='com-rname'><a href='https://www.boatrace.jp/owpc/pc/data/racersearch/profile?toban=3302' target='_blank'>谷川　　里江</a></li><li class='com-subinfo'>愛　知/愛　知/59</li></ul></div></td>
+<td class='comment-table01 tag'>
+							<span class='par-ico_comment_tag col-comment_tag_red'>記者</span>
+						 </td>
+						 <td class='comment-table01 comment'>
+							整備を施し、部品もセットやシャフトなどを交換した。出足は悪くなく、インからきっちりと逃げ切り勝ち。ただ、ここはセンター戦で、伸びがないだけにどうか…。
+						 </td>
+						 </td>
+<td class='col11' rowspan='2'>
+						  	<div class='comment_history'>
+<a href='javascript:void(0);' class='js-lightbox-btn history_link'></a>
+<div class='js-lightbox-target' style='display: none;'>
+<div class='modal_content history_content'>
+<h3 class='ttl-history u-mb_20'>谷川　　里江選手のコメント履歴</h3>
+<table class='par-table01 normal history'>
+
+							<tbody>
+
+								<tr>
+<th class='col1' rowspan = 2>
+									<div class='date_area'>
+										<div class='date'>2026/12/27</div>
+										<div class='nthDay'>最終日</div>
+									</div>
+								</th>
+<td class='col2' >
+									<div class='comment_area'>
+										<span class='par-ico_comment_tag col-comment_tag_red'>記者</span>
+										<p>整備を施し、部品もセットやシャフトなどを交換した。出足は悪くなく、インからきっちりと逃げ切り勝ち。ただ、ここはセンター戦で、伸びがないだけにどうか…。</p>
+									</div>	
+								</td>
+</tr>
+<tr>
+<td class='col2' >
+									<div class='comment_area'>
+										<span class='par-ico_comment_tag col-comment_tag_red'>記者</span>
+										<p>ダッシュでＳ遅れては厳しかった。それでも１マークは握っていったが、先に渡辺選手に握られて外へ流れてしまった。機力的にも厳しいシリーズだったか。</p>
+									</div>
+								</td>
+</tr>
+<tr>
+<th class='col1' rowspan = 2>
+									<div class='date_area'>
+										<div class='date'>2026/12/26</div>
+										<div class='nthDay'>５日目</div>
+									</div>
+								</th>
+<td class='col2' >
+									<div class='comment_area'>
+										<span class='par-ico_comment_tag col-comment_tag_red'>記者</span>
+										<p>今節はイン逃げ以外は⑤⑥着と大敗続き。昔から１マークで決着をつけるタイプだったが、ここも得意のまくりで一撃狙いたいところ。伸びは悪くないし、この波風がいい方へ働けば豪快レースがさく裂するかも。</p>
+									</div>	
+								</td>
+</tr>
+<tr>
+<td class='col2' >
+									<div class='comment_area'>
+										<span class='par-ico_comment_tag col-comment_tag_red'>記者</span>
+										<p>Ｓは２本とも決まったし、スリットの伸びは悪くない。ただ、６着が続いたように握った反応は道中の足は平凡だ。</p>
+									</div>
+								</td>
+</tr>
+<tr>
+<th class='col1' rowspan = 2>
+									<div class='date_area'>
+										<div class='date'>2026/12/25</div>
+										<div class='nthDay'>４日目</div>
+									</div>
+								</th>
+<td class='col2' >
+									<div class='comment_area'>
+										<span class='par-ico_comment_tag col-comment_tag_red'>記者</span>
+										<p>行き足から伸びは悪くはなさそうだが、出足、ターン回りは鈍い。Ｓでのぞけば一発はありそう。</p>
+									</div>	
+								</td>
+</tr>
+<tr>
+<td class='col2' >
+									<div class='comment_area'>
+										<span class='par-ico_comment_tag col-comment_tag_red'>記者</span>
+										<p>２コース回りで対処しきれず５着大敗。伸びは悪くなさそうだが、レース足に課題がありそうだ。</p>
+									</div>
+								</td>
+</tr>
+<tr>
+<th class='col1' rowspan = 2>
+									<div class='date_area'>
+										<div class='date'>2026/12/24</div>
+										<div class='nthDay'>３日目</div>
+									</div>
+								</th>
+<td class='col2' >
+									<div class='comment_area'>
+										<span class='par-ico_comment_tag col-comment_tag_red'>記者</span>
+										<p>当地のエンジン出しには定評があるが、このエンジンを仕上げるのは簡単ではない。伸び切ればまだ悪くないが、そこへいくまでの中間速が良くないエンジン。過去の選手はピット離れで遅れることも多かった。</p>
+									</div>	
+								</td>
+</tr>
+<tr>
+<td class='col2' >
+									<div class='comment_area'>
+										<span class='par-ico_comment_tag col-comment_tag_red'>記者</span>
+										<p>前半はトップＳから気迫で逃げたが、後半はＳで後手を踏んで終始後方。伸びは悪くないが、エンジンの素性通り力感がない。</p>
+									</div>
+								</td>
+</tr>
+<tr>
+<th class='col1' rowspan = 2>
+									<div class='date_area'>
+										<div class='date'>2026/12/23</div>
+										<div class='nthDay'>２日目</div>
+									</div>
+								</th>
+<td class='col2' >
+									<div class='comment_area'>
+										<span class='par-ico_comment_tag col-comment_tag_red'>記者</span>
+										<p>前半２Ｒの女子戦はインからトップＳを決めて押し切った。２連対率の低いエンジンだが、数字以上の動きはありそうだ。</p>
+									</div>	
+								</td>
+</tr>
+<tr>
+<td class='col2' >
+									<div class='comment_area'>
+										<span class='par-ico_comment_tag col-comment_tag_red'>記者</span>
+										<p>４カドから一発狙ったが、スロー艇がゼロ台の仕掛けでこれは不発。ひとまずＳは決まったし、伸び関係は悪くなさそうだった。</p>
+									</div>
+								</td>
+</tr>
+<tr>
+<th class='col1' rowspan = 2>
+									<div class='date_area'>
+										<div class='date'>2026/12/22</div>
+										<div class='nthDay'>初　日</div>
+									</div>
+								</th>
+<td class='col2' >
+									<div class='comment_area'>
+										<span class='par-ico_comment_tag col-comment_tag_red'>記者</span>
+										<p>朝から比較的、慌てた様子はなくて休憩室でのんびり過ごしている姿が目についた。前節、伸びが良かった２１号機。４カドが濃厚の組み合わせなだけに全速のスタートが決まれば楽しみはありそうだ。</p>
+									</div>	
+								</td>
+</tr>
+<tr>
+<td class='col2' >
+									<div class='comment_area'>
+										<span class='par-ico_comment_tag col-comment_tag_red'>記者</span>
+										<p>前回は伸びだけはまともだったが、出足は下位だった。これまでの機歴を見ても分かるが、厳しいエンジンだろう。地元の名手がどう仕上げるか注目だ。</p>
+									</div>
+								</td>
+</tr>
+
+							</tbody>
+
+						</table>
+</div>
+<link rel='stylesheet' href='/modules/yosou/css/simple-light-box.css?ver=1.0.3'></div>
+</div>
+
+						 </td>
+</tr>
+<tr>
+						<td class='comment-table01 tag'>
+							<span class='par-ico_comment_tag col-comment_tag_red'>記者</span>
+						</td>
+						<td class='comment-table01 comment'>
+							ダッシュでＳ遅れては厳しかった。それでも１マークは握っていったが、先に渡辺選手に握られて外へ流れてしまった。機力的にも厳しいシリーズだったか。
+						</td>
+					</tr></tbody>
+
+				<tbody>
+
+<tr class='tei_sub_color5'>
+<td class='col2 waku tei_color5' rowspan='2'>5</td>
+<td class='col3' rowspan='2'><div class='com-racer-block'><div class='com-racer-img'><span style='background-image: url(/uploads/cdn/kao/faceimg/Face34331.jpg?d=20261229);'></span></div><!----><ul class='com-racer-info'><li class='com-toban'><span class='par-ico_kyubetu col-kyu_A2'>A2</span>/4331</li><li class='com-rname'><a href='https://www.boatrace.jp/owpc/pc/data/racersearch/profile?toban=4331' target='_blank'>三好　　勇人</a></li><li class='com-subinfo'>香　川/愛　媛/43</li></ul></div></td>
+<td class='comment-table01 tag'>
+							<span class='par-ico_comment_tag col-comment_tag_orange'>直前</span>
+						 </td>
+						 <td class='comment-table01 comment'>
+							（１レース後）Ｓの分ですね。岡谷選手や本吉選手の方が良さそうでした。足は普通だと思います。下がるとかじゃないんですが…。後半？もう何もしないです、多分…。
+						 </td>
+						 </td>
+<td class='col11' rowspan='2'>
+						  	<div class='comment_history'>
+<a href='javascript:void(0);' class='js-lightbox-btn history_link'></a>
+<div class='js-lightbox-target' style='display: none;'>
+<div class='modal_content history_content'>
+<h3 class='ttl-history u-mb_20'>三好　　勇人選手のコメント履歴</h3>
+<table class='par-table01 normal history'>
+
+							<tbody>
+
+								<tr>
+<th class='col1' rowspan = 2>
+									<div class='date_area'>
+										<div class='date'>2026/12/27</div>
+										<div class='nthDay'>最終日</div>
+									</div>
+								</th>
+<td class='col2' >
+									<div class='comment_area'>
+										<span class='par-ico_comment_tag col-comment_tag_orange'>直前</span>
+										<p>（１レース後）Ｓの分ですね。岡谷選手や本吉選手の方が良さそうでした。足は普通だと思います。下がるとかじゃないんですが…。後半？もう何もしないです、多分…。</p>
+									</div>	
+								</td>
+</tr>
+<tr>
+<td class='col2' >
+									<div class='comment_area'>
+										<span class='par-ico_comment_tag col-comment_tag_green'>前日</span>
+										<p>安定板がついても回転は大丈夫。足は良くも悪くもなくて、いままでは取りこぼしていただけ。今日は着が取れた。</p>
+									</div>
+								</td>
+</tr>
+<tr>
+<th class='col1' rowspan = 2>
+									<div class='date_area'>
+										<div class='date'>2026/12/26</div>
+										<div class='nthDay'>５日目</div>
+									</div>
+								</th>
+<td class='col2' >
+									<div class='comment_area'>
+										<span class='par-ico_comment_tag col-comment_tag_orange'>直前</span>
+										<p>（４レース後）さっきのレースも悪い感じじゃなかったですよ。今節は着取りこぼしたりしてただけで、全然ダメとかそういう感じじゃなかったですからね…。</p>
+									</div>	
+								</td>
+</tr>
+<tr>
+<td class='col2' >
+									<div class='comment_area'>
+										<span class='par-ico_comment_tag col-comment_tag_green'>前日</span>
+										<p>展開もなかったし、仕方ないですね。この気象でも何もしてません。また明日頑張ります。</p>
+									</div>
+								</td>
+</tr>
+<tr>
+<th class='col1' rowspan = 2>
+									<div class='date_area'>
+										<div class='date'>2026/12/25</div>
+										<div class='nthDay'>４日目</div>
+									</div>
+								</th>
+<td class='col2' >
+									<div class='comment_area'>
+										<span class='par-ico_comment_tag col-comment_tag_orange'>直前</span>
+										<p>（特訓後）ちょっと⑤谷島選手が外に出るのか分からないですね。すんなり出てくれれば５コース、抵抗されるならオールスローになるまで僕が連れて行きます（笑）。ダッシュに引かせません。進入から注目ですよ（笑）</p>
+									</div>	
+								</td>
+</tr>
+<tr>
+<td class='col2' >
+									<div class='comment_area'>
+										<span class='par-ico_comment_tag col-comment_tag_green'>前日</span>
+										<p>スタートで遅れて、レ―スをしていないのでちょっと分からない。ペラはレース後に確認したくらい。また走って見てですね。</p>
+									</div>
+								</td>
+</tr>
+<tr>
+<th class='col1' rowspan = 2>
+									<div class='date_area'>
+										<div class='date'>2026/12/24</div>
+										<div class='nthDay'>３日目</div>
+									</div>
+								</th>
+<td class='col2' >
+									<div class='comment_area'>
+										<span class='par-ico_comment_tag col-comment_tag_orange'>直前</span>
+										<p>（特訓後）足はまあまあぐらいです。今の特訓の足もみんなと変わらず、一緒ぐらいでした。今日は、一走なのでこれでレースに行ってみます。</p>
+									</div>	
+								</td>
+</tr>
+<tr>
+<td class='col2' >
+									<div class='comment_area'>
+										<span class='par-ico_comment_tag col-comment_tag_red'>記者</span>
+										<p>前半は道中で捌かれたし、後半も見せ場らしい見せ場を作れなかった。機力的にはもう一歩といった印象で…。</p>
+									</div>
+								</td>
+</tr>
+<tr>
+<th class='col1' rowspan = 2>
+									<div class='date_area'>
+										<div class='date'>2026/12/23</div>
+										<div class='nthDay'>２日目</div>
+									</div>
+								</th>
+<td class='col2' >
+									<div class='comment_area'>
+										<span class='par-ico_comment_tag col-comment_tag_orange'>直前</span>
+										<p>（３レース後）レバーを当てた時の押し感がないですね。その辺は大したことない。ペラ叩いたからといって付くもんでもないしね…。伸びは普通くらい。</p>
+									</div>	
+								</td>
+</tr>
+<tr>
+<td class='col2' >
+									<div class='comment_area'>
+										<span class='par-ico_comment_tag col-comment_tag_green'>前日</span>
+										<p>前半より回転の上がりは良かった。ただ、バランスが悪くてターンで滑っている。ペラはこんなに叩いたのは久々。びっしりやったのでここからがスタートラインですね。</p>
+									</div>
+								</td>
+</tr>
+<tr>
+<th class='col1' rowspan = 2>
+									<div class='date_area'>
+										<div class='date'>2026/12/22</div>
+										<div class='nthDay'>初　日</div>
+									</div>
+								</th>
+<td class='col2' >
+									<div class='comment_area'>
+										<span class='par-ico_comment_tag col-comment_tag_orange'>直前</span>
+										<p>（１レース後）勝ちましたが、あまり良くはないですね。朝の一発目に乗った時は回転がしっかり上がっていて良かったんですが、その回転が落ちていた。ペラ調整で修正したいと思います。</p>
+									</div>	
+								</td>
+</tr>
+<tr>
+<td class='col2' >
+									<div class='comment_area'>
+										<span class='par-ico_comment_tag col-comment_tag_green'>前日</span>
+										<p>普通。現状は少しペラを叩いていいかなと思ったのでこれで行こうと思う。１回レースに乗って何もなければオッケーです。</p>
+									</div>
+								</td>
+</tr>
+
+							</tbody>
+
+						</table>
+</div>
+<link rel='stylesheet' href='/modules/yosou/css/simple-light-box.css?ver=1.0.3'></div>
+</div>
+
+						 </td>
+</tr>
+<tr>
+						<td class='comment-table01 tag'>
+							<span class='par-ico_comment_tag col-comment_tag_green'>前日</span>
+						</td>
+						<td class='comment-table01 comment'>
+							安定板がついても回転は大丈夫。足は良くも悪くもなくて、いままでは取りこぼしていただけ。今日は着が取れた。
+						</td>
+					</tr></tbody>
+
+				<tbody>
+
+<tr class='tei_sub_color6'>
+<td class='col2 waku tei_color6' rowspan='2'>6</td>
+<td class='col3' rowspan='2'><div class='com-racer-block'><div class='com-racer-img'><span style='background-image: url(/uploads/cdn/kao/faceimg/Face34306.jpg?d=20261229);'></span></div><!----><ul class='com-racer-info'><li class='com-toban'><span class='par-ico_kyubetu col-kyu_B1'>B1</span>/4306</li><li class='com-rname'><a href='https://www.boatrace.jp/owpc/pc/data/racersearch/profile?toban=4306' target='_blank'>畔柳　　俊吾</a></li><li class='com-subinfo'>愛　知/愛　知/43</li></ul></div></td>
+<td class='comment-table01 tag'>
+							<span class='par-ico_comment_tag col-comment_tag_orange'>直前</span>
+						 </td>
+						 <td class='comment-table01 comment'>
+							（２レース後）なんか出足がなくなっていましたね。ペラは昨日のまんまで行ったのに。なんでか分かりません。
+						 </td>
+						 </td>
+<td class='col11' rowspan='2'>
+						  	<div class='comment_history'>
+<a href='javascript:void(0);' class='js-lightbox-btn history_link'></a>
+<div class='js-lightbox-target' style='display: none;'>
+<div class='modal_content history_content'>
+<h3 class='ttl-history u-mb_20'>畔柳　　俊吾選手のコメント履歴</h3>
+<table class='par-table01 normal history'>
+
+							<tbody>
+
+								<tr>
+<th class='col1' rowspan = 2>
+									<div class='date_area'>
+										<div class='date'>2026/12/27</div>
+										<div class='nthDay'>最終日</div>
+									</div>
+								</th>
+<td class='col2' >
+									<div class='comment_area'>
+										<span class='par-ico_comment_tag col-comment_tag_orange'>直前</span>
+										<p>（２レース後）なんか出足がなくなっていましたね。ペラは昨日のまんまで行ったのに。なんでか分かりません。</p>
+									</div>	
+								</td>
+</tr>
+<tr>
+<td class='col2' >
+									<div class='comment_area'>
+										<span class='par-ico_comment_tag col-comment_tag_green'>前日</span>
+										<p>スリット写真はハナ切ってるけど、Ｓ落として出られて、その分１マークは走ってしまった。足にも余裕がないから…。でも、それを加味してでも逃げないといけないレースでした。</p>
+									</div>
+								</td>
+</tr>
+<tr>
+<th class='col1' rowspan = 2>
+									<div class='date_area'>
+										<div class='date'>2026/12/26</div>
+										<div class='nthDay'>５日目</div>
+									</div>
+								</th>
+<td class='col2' >
+									<div class='comment_area'>
+										<span class='par-ico_comment_tag col-comment_tag_orange'>直前</span>
+										<p>（特訓後）ペラで悪いところが見つかって叩いたら良くなったと思います。昨日までなかったスリット足が来ました。グーンって前に押す感じも出て来ました。</p>
+									</div>	
+								</td>
+</tr>
+<tr>
+<td class='col2' >
+									<div class='comment_area'>
+										<span class='par-ico_comment_tag col-comment_tag_green'>前日</span>
+										<p>今日は足の差が、結果として出た。体感はチルト０度の方が良く、マイナスの方がレースできる。明日はまた取り付けを考える。</p>
+									</div>
+								</td>
+</tr>
+<tr>
+<th class='col1' rowspan = 2>
+									<div class='date_area'>
+										<div class='date'>2026/12/25</div>
+										<div class='nthDay'>４日目</div>
+									</div>
+								</th>
+<td class='col2' >
+									<div class='comment_area'>
+										<span class='par-ico_comment_tag col-comment_tag_orange'>直前</span>
+										<p>（６レース後）行かれましたね。逆に今まで着とれてたのが不思議ですね。少し前に行かれたらどんどん行かれました。後半はチルトマイナスで行ってみようかな。</p>
+									</div>	
+								</td>
+</tr>
+<tr>
+<td class='col2' >
+									<div class='comment_area'>
+										<span class='par-ico_comment_tag col-comment_tag_green'>前日</span>
+										<p>やっぱり弱いですね。良くないです。あとは、いかに調整を外さずにこのエンジンのポテンシャルを引き出すかですね。</p>
+									</div>
+								</td>
+</tr>
+<tr>
+<th class='col1' rowspan = 2>
+									<div class='date_area'>
+										<div class='date'>2026/12/24</div>
+										<div class='nthDay'>３日目</div>
+									</div>
+								</th>
+<td class='col2' >
+									<div class='comment_area'>
+										<span class='par-ico_comment_tag col-comment_tag_orange'>直前</span>
+										<p>（１レース後）ペラの調整を失敗して、伸びが落ちていました。今節では、一番良くなかったです。後半レースに向けて、ペラの調整をして良くしたいです。</p>
+									</div>	
+								</td>
+</tr>
+<tr>
+<td class='col2' >
+									<div class='comment_area'>
+										<span class='par-ico_comment_tag col-comment_tag_green'>前日</span>
+										<p>何とかスリット持った。昨日まではもう少し伸びられてた。でも、本岡選手や森選手みたいな数字あるエンジンはえぐい。特に森選手には道中追いつかれ感がすごかった。自分の中では上向いてる。</p>
+									</div>
+								</td>
+</tr>
+<tr>
+<th class='col1' rowspan = 2>
+									<div class='date_area'>
+										<div class='date'>2026/12/23</div>
+										<div class='nthDay'>２日目</div>
+									</div>
+								</th>
+<td class='col2' >
+									<div class='comment_area'>
+										<span class='par-ico_comment_tag col-comment_tag_orange'>直前</span>
+										<p>（特訓後）色々整備して、朝からもやりました。特訓行った感じは昨日より、下がらなくなりましたね。これで一回レ―スにいってみます。</p>
+									</div>	
+								</td>
+</tr>
+<tr>
+<td class='col2' >
+									<div class='comment_area'>
+										<span class='par-ico_comment_tag col-comment_tag_green'>前日</span>
+										<p>良くないのでレース後は本体をやりました。特にスリット足が弱い。回り足は最低限あるので着は取れたが、これでは心もとない。前回の２０号機とはパワーが違う。</p>
+									</div>
+								</td>
+</tr>
+<tr>
+<th class='col1' rowspan = 2>
+									<div class='date_area'>
+										<div class='date'>2026/12/22</div>
+										<div class='nthDay'>初　日</div>
+									</div>
+								</th>
+<td class='col2' >
+									<div class='comment_area'>
+										<span class='par-ico_comment_tag col-comment_tag_orange'>直前</span>
+										<p>（６レース後）伸びがバカ下がってました。特訓や展示では別にって感じだったのに、本番だけ…。でも回り足はしっかりしていて、そのおかげで着が取れた。伸びを持つくらいにしないとですね。</p>
+									</div>	
+								</td>
+</tr>
+<tr>
+<td class='col2' >
+									<div class='comment_area'>
+										<span class='par-ico_comment_tag col-comment_tag_green'>前日</span>
+										<p>一回乗って違うと思ったので自分の形に叩き変えた。普通くらいかな。まだ何とも言えない。ペラはまだ叩いている途中。</p>
+									</div>
+								</td>
+</tr>
+
+							</tbody>
+
+						</table>
+</div>
+<link rel='stylesheet' href='/modules/yosou/css/simple-light-box.css?ver=1.0.3'></div>
+</div>
+
+						 </td>
+</tr>
+<tr>
+						<td class='comment-table01 tag'>
+							<span class='par-ico_comment_tag col-comment_tag_green'>前日</span>
+						</td>
+						<td class='comment-table01 comment'>
+							スリット写真はハナ切ってるけど、Ｓ落として出られて、その分１マークは走ってしまった。足にも余裕がないから…。でも、それを加味してでも逃げないといけないレースでした。
+						</td>
+					</tr></tbody>
+
+				</table>
+
+				
+		<div class="blank2"></div>
+
+	</div>    </div>
+
+<script>
+	$(document).on("click", '.js-sub_tabs li a', function(ev){
+		let _this = $(this);
+		//選択されたレース番号 
+		var target_race= _this.attr("data-race");
+		//対象日付
+		var target_day = _this.attr("data-day");
+		//選択されたコンテンツ番号
+		var target_kind = _this.attr("data-kind");
+
+		var typelink = '/modules/yosou/group-syussou.php';
+		typelink = typelink+'?day='+target_day+'&race='+target_race+'&kind='+target_kind+'&if=1';
+
+		$(".yosou_contents iframe", parent.document).attr("src",typelink);
+		
+	});
+</script>
+
+</div>
+</div>
+</body>
+</html>

@@ -7,6 +7,7 @@ namespace BVP\Scraper\Stadiums\Http;
 use BVP\Scraper\Stadiums\Exceptions\UnexpectedPageException;
 use BVP\Scraper\Stadiums\RateLimiting\RateLimiterInterface;
 use BVP\Scraper\Stadiums\Retry\RetryPolicy;
+use Closure;
 use InvalidArgumentException;
 use Symfony\Component\BrowserKit\HttpBrowser;
 use Symfony\Component\DomCrawler\Crawler;
@@ -41,6 +42,35 @@ final class Fetcher
      */
     public function get(string $url): ?Crawler
     {
+        return $this->fetch($url, static fn(Crawler $crawler): Crawler => $crawler);
+    }
+
+    /**
+     * Fetches $url and returns the raw response body on 2xx, null on 4xx, for a
+     * document that is not HTML. Failures are handled as in get().
+     *
+     * @param string $url
+     * @return ?string
+     *
+     * @throws InvalidArgumentException
+     * @throws UnexpectedPageException
+     */
+    public function getContent(string $url): ?string
+    {
+        return $this->fetch($url, fn(Crawler $crawler): string => $this->httpBrowser->getInternalResponse()->getContent());
+    }
+
+    /**
+     * @template T
+     * @param string $url
+     * @param Closure(Crawler): T $read
+     * @return ?T
+     *
+     * @throws InvalidArgumentException
+     * @throws UnexpectedPageException
+     */
+    private function fetch(string $url, Closure $read): mixed
+    {
         $host = parse_url($url, PHP_URL_HOST);
 
         if (!is_string($host) || $host === '') {
@@ -49,7 +79,7 @@ final class Fetcher
 
         $host = strtolower($host);
 
-        return $this->retryPolicy->run(function () use ($host, $url): ?Crawler {
+        return $this->retryPolicy->run(function () use ($host, $url, $read): mixed {
             $this->rateLimiter->throttle($host);
             $this->httpBrowser->getCookieJar()->clear();
 
@@ -73,7 +103,7 @@ final class Fetcher
                 return null;
             }
 
-            return $crawler;
+            return $read($crawler);
         });
     }
 }

@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title>BOAT RACE 三国</title>
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="format-detection" content="telephone=no" />
+  <link rel="stylesheet" href="/common_layout/css/color.css?ver=1.0.20" type="text/css">
+  <link rel="stylesheet" href="/resources/assets/css/reset.css?ver=1.0.20" type="text/css">
+  <link rel="stylesheet" href="/resources/assets/css/main.min.css?ver=1.0.20" type="text/css">
+  <link rel="stylesheet" href="/resources/assets/css/common_parts.css?ver=1.0.20" type="text/css">
+  <link rel="stylesheet" href="/resources/assets/css/common10.css?ver=1.0.20" type="text/css">
+  <link rel="stylesheet" href="/modules/yosou/css/yosou.css?ver=1.0.20" type="text/css">
+  <link rel="stylesheet" href="/modules/yosou/css/group-syussou.css?ver=1.0.20" type="text/css">  <script src="/resources/assets/js/jquery-3.6.0.min.js"></script>
+        <script type="text/javascript">
+            $(function(){
+                $(".tab_race", parent.document).html("<ul class=\"par-tab02\"><li class=\"js-race-num par-tab_li done\" race=\"1\"><a href=\"javascript:void(0);\" class=\"par-tab_item\" data-race-group=\"race\"><span class=\"par-tab_item_cell\">1R</span></a></li><li class=\"js-race-num par-tab_li done\" race=\"2\"><a href=\"javascript:void(0);\" class=\"par-tab_item\" data-race-group=\"race\"><span class=\"par-tab_item_cell\">2R</span></a></li><li class=\"js-race-num par-tab_li done\" race=\"3\"><a href=\"javascript:void(0);\" class=\"par-tab_item\" data-race-group=\"race\"><span class=\"par-tab_item_cell\">3R</span></a></li><li class=\"js-race-num par-tab_li done\" race=\"4\"><a href=\"javascript:void(0);\" class=\"par-tab_item\" data-race-group=\"race\"><span class=\"par-tab_item_cell\">4R</span></a></li><li class=\"js-race-num par-tab_li done\" race=\"5\"><a href=\"javascript:void(0);\" class=\"par-tab_item\" data-race-group=\"race\"><span class=\"par-tab_item_cell\">5R</span></a></li><li class=\"js-race-num par-tab_li done\" race=\"6\"><a href=\"javascript:void(0);\" class=\"par-tab_item\" data-race-group=\"race\"><span class=\"par-tab_item_cell\">6R</span></a></li><li class=\"js-race-num par-tab_li done\" race=\"7\"><a href=\"javascript:void(0);\" class=\"par-tab_item\" data-race-group=\"race\"><span class=\"par-tab_item_cell\">7R</span></a></li><li class=\"js-race-num par-tab_li done selected\" race=\"8\"><a href=\"javascript:void(0);\" class=\"par-tab_item\" data-race-group=\"race\"><span class=\"par-tab_item_cell\">8R</span></a></li><li class=\"js-race-num par-tab_li done\" race=\"9\"><a href=\"javascript:void(0);\" class=\"par-tab_item\" data-race-group=\"race\"><span class=\"par-tab_item_cell\">9R</span></a></li><li class=\"js-race-num par-tab_li done\" race=\"10\"><a href=\"javascript:void(0);\" class=\"par-tab_item\" data-race-group=\"race\"><span class=\"par-tab_item_cell\">10R</span></a></li><li class=\"js-race-num par-tab_li done\" race=\"11\"><a href=\"javascript:void(0);\" class=\"par-tab_item\" data-race-group=\"race\"><span class=\"par-tab_item_cell\">11R</span></a></li><li class=\"js-race-num par-tab_li done\" race=\"12\"><a href=\"javascript:void(0);\" class=\"par-tab_item\" data-race-group=\"race\"><span class=\"par-tab_item_cell\">12R</span></a></li></ul>");
+                $(".js-race-num a", parent.document).on('click', function(){
+                    $(this).parent().siblings().removeClass('selected');
+                    $(this).parent().addClass('selected');
+                    window.parent.setframe();
+                });
+                $(".race_number", parent.document).html("8R");
+                $(".race_title", parent.document).html("一般");
+                $(".info_tag_block", parent.document).html("<span class='antei '>安定板使用</span>");
+                $(".race_deadline", parent.document).html("<dl><dt class=\"raceinfo_dento_title\">締切時刻</dt><dd class=\"raceinfo_dento_time\">締切</dd></dl>");
+
+                $(".js-suitime", parent.document).html('水面気象状況（11R終了時点）');
+                $(".js-direction", parent.document).attr('data-direction','02');
+                $(".js-weather", parent.document).html('雨');
+                $(".js-dir", parent.document).html('南東（向い風）');
+                $(".js-wind_speed", parent.document).html('6m');
+                $(".js-wave_height", parent.document).html('6cm');
+                $(".js-air_temp", parent.document).html('2.0℃');
+                $(".js-water_temp", parent.document).html('4.0℃');
+            });
+        </script></head>
+<body class="in_frame_body">
+    <div class="in_iframe">
+<div class ="yosou-content">
+    <div class="js-sub_tabs sub-tabs">
+	<ul>
+		<li class="link selected" data-kind="0"><a href="javascript:void(0)" data-kind="0" data-day="20261228" data-race="8" >選手成績</a></li>
+		<li class="link" data-kind="1"><a href="javascript:void(0)" data-kind="1" data-day="20261228" data-race="8" >節間成績</a></li>
+		<li class="link" data-kind="2"><a href="javascript:void(0)" data-kind="2" data-day="20261228" data-race="8" >モーター履歴</a></li>
+		<li class="link" data-kind="3"><a href="javascript:void(0)" data-kind="3" data-day="20261228" data-race="8" >全国成績過去3節</a></li>
+		<li class="link" data-kind="4"><a href="javascript:void(0)" data-kind="4" data-day="20261228" data-race="8" >当地成績過去3節</a></li>
+	</ul>
+</div>    	<script type="text/javascript" src="/modules/yosou/js/simple-light-box.js"></script>
+	<script src="/modules/yosou/js/iframeLink.js"></script>
+	<script>
+		function setRace( RaceNumber ){
+			$("#js-tab_race_menu a", window.parent.document).eq(~~RaceNumber-1).trigger("click");
+		}
+	</script>	
+	<div class='category-syussou'>
+						<table class="par-table01 group syussou">
+
+					<thead>
+
+						<tr>
+
+							<th class ="col1 head_mark" rowspan="2">評<br/>価</th>
+
+							<th class ="col2 head_waku" rowspan="2">枠</th>
+
+							<th class ="col3 head_player" rowspan="2"><span class="head_player__toban">級別/登録番号</span><span class="head_player__racer">選手名</span><span class="head_player__shibu">支部/出身地/年齢</span></th>
+	
+							<th class ="col4" rowspan="2">FL</th>
+
+							<th class ="col5" rowspan="2">平均<br/>ST</th>
+
+							<th class ="col6">全国</th>
+
+							<th class ="col7 ">当地</th>
+
+							<th class ="col8">モーター</th>
+
+							<th class ="col9">ボート</th>
+
+							<th class ="col10" rowspan="2">選手コメント</th>
+
+							<th class ="col11" rowspan="2">早<br/>見</th>
+
+						</tr>
+
+						<tr class="sub-head">
+
+							<th class ="col6-7" colspan="2">勝率<br/>2連対率</th>
+
+							<th class ="col8-9" colspan="2">No.<br/>2連対率</th>
+
+						</tr>
+
+					</thead>
+
+					<tbody>
+<tr>
+<td class='col1 icon_mark ' rowspan='2'><img src="/cdn/pc/images/yosou/icon_2.png"></td>
+<td class='col2 waku tei_color1' rowspan='2'>1</td>
+<td class='col3 tei_sub_color1' rowspan='2'><div class='com-racer-block'><div class='com-racer-img'><span style='background-image: url(/uploads/cdn/kao/faceimg/Face34093.jpg?d=20261229);'></span></div><!----><ul class='com-racer-info'><li class='com-toban'><span class='par-ico_kyubetu col-kyu_B1'>B1</span>/4093</li><li class='com-rname'><a href='https://www.boatrace.jp/owpc/pc/data/racersearch/profile?toban=4093' target='_blank'>吉田　　宗弘</a></li><li class='com-subinfo'>東　京/東　京/45</li></ul></div></td>
+<td class='col4' rowspan='2'>F1<br/></td>
+<td class='col5' rowspan='2'>.19</td>
+<td class='col6'>4.03</td>
+<td class='col7'>0.00</td>
+<td class='col8'><a href='javascript: void(0);' class='js-outIframe par-link01' data-url='/modules/datafile/?page=index_motor_hist&motor_no=40'>40</a></td>
+<td class='col9 '>21</td>
+<td class='col10' rowspan='2'>乗っていてパワーを感じないです<div class='comment_history'>
+<a href='javascript:void(0);' class='js-lightbox-btn history_link'>過去コメント</a>
+<div class='js-lightbox-target' style='display: none;'>
+<div class='modal_content history_content'>
+<h3 class='ttl-history u-mb_20'>吉田　　宗弘選手のコメント履歴</h3>
+<table class='par-table01 normal history'>
+
+							<tbody>
+
+								<tr>
+<th class='col1'>2026/12/28</th>
+<td class='col2' ><p>乗っていてパワーを感じないです</p></td>
+</tr>
+<tr>
+<th class='col1'>2026/12/27</th>
+<td class='col2' ><p>ペラ叩き変え戦える感じになった</p></td>
+</tr>
+<tr>
+<th class='col1'>2026/12/26</th>
+<td class='col2' ><p>ペラ叩き変え戦える感じになった</p></td>
+</tr>
+<tr>
+<th class='col1'>2026/12/25</th>
+<td class='col2' ><p>Ｍの力を引き出せていないですね</p></td>
+</tr>
+<tr>
+<th class='col1'>2026/12/24</th>
+<td class='col2' ><p>普通で合っている感じはしない</p></td>
+</tr>
+
+							</tbody>
+
+						</table>
+</div>
+<link rel='stylesheet' href='/modules/yosou/css/simple-light-box.css?ver=1.0.20'></div>
+</div>
+</td>
+<td class='col11' rowspan='2'><a href='javascript:void(0);' onclick='setRace(4);' class='par-link01'>4</a></td>
+</tr>
+<tr>
+<td class='col6'>16.6</td>
+<td class='col7'>0.0</td>
+<td class='col8'>45.0</td>
+<td class='col9'>36.4</td>
+</tr>
+</tbody>
+<tbody>
+<tr>
+<td class='col1 icon_mark ' rowspan='2'><img src="/cdn/pc/images/yosou/icon_3.png"></td>
+<td class='col2 waku tei_color2' rowspan='2'>2</td>
+<td class='col3 tei_sub_color2' rowspan='2'><div class='com-racer-block'><div class='com-racer-img'><span style='background-image: url(/uploads/cdn/kao/faceimg/Face35355.jpg?d=20261229);'></span></div><!----><ul class='com-racer-info'><li class='com-toban'><span class='par-ico_kyubetu col-kyu_B1'>B1</span>/5355</li><li class='com-rname'><a href='https://www.boatrace.jp/owpc/pc/data/racersearch/profile?toban=5355' target='_blank'>萩原　丈太朗</a></li><li class='com-subinfo'>福　井/福　井/22</li></ul></div></td>
+<td class='col4' rowspan='2'></td>
+<td class='col5' rowspan='2'>.17</td>
+<td class='col6'>3.44</td>
+<td class='col7'>2.16</td>
+<td class='col8'><a href='javascript: void(0);' class='js-outIframe par-link01' data-url='/modules/datafile/?page=index_motor_hist&motor_no=36'>36</a></td>
+<td class='col9 '>25</td>
+<td class='col10' rowspan='2'>後半止めたがやはり直線良くない<div class='comment_history'>
+<a href='javascript:void(0);' class='js-lightbox-btn history_link'>過去コメント</a>
+<div class='js-lightbox-target' style='display: none;'>
+<div class='modal_content history_content'>
+<h3 class='ttl-history u-mb_20'>萩原　丈太朗選手のコメント履歴</h3>
+<table class='par-table01 normal history'>
+
+							<tbody>
+
+								<tr>
+<th class='col1'>2026/12/28</th>
+<td class='col2' ><p>後半止めたがやはり直線良くない</p></td>
+</tr>
+<tr>
+<th class='col1'>2026/12/27</th>
+<td class='col2' ><p>ターン回りは変わらず良いです</p></td>
+</tr>
+<tr>
+<th class='col1'>2026/12/26</th>
+<td class='col2' ><p>ターン回りは変わらず良いです</p></td>
+</tr>
+<tr>
+<th class='col1'>2026/12/25</th>
+<td class='col2' ><p>ターン回り進んでいるし良い感じ</p></td>
+</tr>
+<tr>
+<th class='col1'>2026/12/24</th>
+<td class='col2' ><p>そのまま乗ってみて悪くなかった</p></td>
+</tr>
+
+							</tbody>
+
+						</table>
+</div>
+<link rel='stylesheet' href='/modules/yosou/css/simple-light-box.css?ver=1.0.20'></div>
+</div>
+</td>
+<td class='col11' rowspan='2'></td>
+</tr>
+<tr>
+<td class='col6'>16.0</td>
+<td class='col7'>3.4</td>
+<td class='col8'>31.6</td>
+<td class='col9'>39.6</td>
+</tr>
+</tbody>
+<tbody>
+<tr>
+<td class='col1 icon_mark ' rowspan='2'></td>
+<td class='col2 waku tei_color3' rowspan='2'>3</td>
+<td class='col3 tei_sub_color3' rowspan='2'><div class='com-racer-block'><div class='com-racer-img'><span style='background-image: url(/uploads/cdn/kao/faceimg/Face33776.jpg?d=20261229);'></span></div><!----><ul class='com-racer-info'><li class='com-toban'><span class='par-ico_kyubetu col-kyu_B1'>B1</span>/3776</li><li class='com-rname'><a href='https://www.boatrace.jp/owpc/pc/data/racersearch/profile?toban=3776' target='_blank'>横井　　健太</a></li><li class='com-subinfo'>愛　知/愛　知/51</li></ul></div></td>
+<td class='col4' rowspan='2'></td>
+<td class='col5' rowspan='2'>.20</td>
+<td class='col6'>3.21</td>
+<td class='col7'>3.30</td>
+<td class='col8'><a href='javascript: void(0);' class='js-outIframe par-link01' data-url='/modules/datafile/?page=index_motor_hist&motor_no=47'>47</a></td>
+<td class='col9 '>29</td>
+<td class='col10' rowspan='2'>やはり行き足が弱い感じはする<div class='comment_history'>
+<a href='javascript:void(0);' class='js-lightbox-btn history_link'>過去コメント</a>
+<div class='js-lightbox-target' style='display: none;'>
+<div class='modal_content history_content'>
+<h3 class='ttl-history u-mb_20'>横井　　健太選手のコメント履歴</h3>
+<table class='par-table01 normal history'>
+
+							<tbody>
+
+								<tr>
+<th class='col1'>2026/12/28</th>
+<td class='col2' ><p>やはり行き足が弱い感じはする</p></td>
+</tr>
+<tr>
+<th class='col1'>2026/12/27</th>
+<td class='col2' ><p>行き足が弱そう。ペラ叩きます</p></td>
+</tr>
+<tr>
+<th class='col1'>2026/12/26</th>
+<td class='col2' ><p>行き足が弱そう。ペラ叩きます</p></td>
+</tr>
+<tr>
+<th class='col1'>2026/12/25</th>
+<td class='col2' ><p>伸びられるし掛かりも気になった</p></td>
+</tr>
+<tr>
+<th class='col1'>2026/12/24</th>
+<td class='col2' ><p>前検では下がる事はなかったです</p></td>
+</tr>
+
+							</tbody>
+
+						</table>
+</div>
+<link rel='stylesheet' href='/modules/yosou/css/simple-light-box.css?ver=1.0.20'></div>
+</div>
+</td>
+<td class='col11' rowspan='2'><a href='javascript:void(0);' onclick='setRace(3);' class='par-link01'>3</a></td>
+</tr>
+<tr>
+<td class='col6'>8.7</td>
+<td class='col7'>12.5</td>
+<td class='col8'>20.7</td>
+<td class='col9'>24.8</td>
+</tr>
+</tbody>
+<tbody>
+<tr>
+<td class='col1 icon_mark ' rowspan='2'><img src="/cdn/pc/images/yosou/icon_1.png"></td>
+<td class='col2 waku tei_color4' rowspan='2'>4</td>
+<td class='col3 tei_sub_color4' rowspan='2'><div class='com-racer-block'><div class='com-racer-img'><span style='background-image: url(/uploads/cdn/kao/faceimg/Face34118.jpg?d=20261229);'></span></div><!----><ul class='com-racer-info'><li class='com-toban'><span class='par-ico_kyubetu col-kyu_A2'>A2</span>/4118</li><li class='com-rname'><a href='https://www.boatrace.jp/owpc/pc/data/racersearch/profile?toban=4118' target='_blank'>宇佐見　　淳</a></li><li class='com-subinfo'>愛　知/愛　知/45</li></ul></div></td>
+<td class='col4' rowspan='2'></td>
+<td class='col5' rowspan='2'>.15</td>
+<td class='col6'>6.16</td>
+<td class='col7'>7.19</td>
+<td class='col8'><a href='javascript: void(0);' class='js-outIframe par-link01' data-url='/modules/datafile/?page=index_motor_hist&motor_no=12'>12</a></td>
+<td class='col9 '>16</td>
+<td class='col10' rowspan='2'>ターン回り中心に良い仕上がり<div class='comment_history'>
+<a href='javascript:void(0);' class='js-lightbox-btn history_link'>過去コメント</a>
+<div class='js-lightbox-target' style='display: none;'>
+<div class='modal_content history_content'>
+<h3 class='ttl-history u-mb_20'>宇佐見　　淳選手のコメント履歴</h3>
+<table class='par-table01 normal history'>
+
+							<tbody>
+
+								<tr>
+<th class='col1'>2026/12/28</th>
+<td class='col2' ><p>ターン回り中心に良い仕上がり</p></td>
+</tr>
+<tr>
+<th class='col1'>2026/12/27</th>
+<td class='col2' ><p>舟足は本当に良いと思います</p></td>
+</tr>
+<tr>
+<th class='col1'>2026/12/26</th>
+<td class='col2' ><p>舟足は本当に良いと思います</p></td>
+</tr>
+<tr>
+<th class='col1'>2026/12/25</th>
+<td class='col2' ><p>足に関しては悪くないと思います</p></td>
+</tr>
+<tr>
+<th class='col1'>2026/12/24</th>
+<td class='col2' ><p>ペラをしっかり合わせて行きます</p></td>
+</tr>
+
+							</tbody>
+
+						</table>
+</div>
+<link rel='stylesheet' href='/modules/yosou/css/simple-light-box.css?ver=1.0.20'></div>
+</div>
+</td>
+<td class='col11' rowspan='2'><a href='javascript:void(0);' onclick='setRace(12);' class='par-link01'>12</a></td>
+</tr>
+<tr>
+<td class='col6'>41.7</td>
+<td class='col7'>61.9</td>
+<td class='col8'>36.9</td>
+<td class='col9'>32.6</td>
+</tr>
+</tbody>
+<tbody>
+<tr>
+<td class='col1 icon_mark ' rowspan='2'></td>
+<td class='col2 waku tei_color5' rowspan='2'>5</td>
+<td class='col3 tei_sub_color5' rowspan='2'><div class='com-racer-block'><div class='com-racer-img'><span style='background-image: url(/uploads/cdn/kao/faceimg/Face35473.jpg?d=20261229);'></span></div><!----><ul class='com-racer-info'><li class='com-toban'><span class='par-ico_kyubetu col-kyu_B2'>B2</span>/5473</li><li class='com-rname'><a href='https://www.boatrace.jp/owpc/pc/data/racersearch/profile?toban=5473' target='_blank'>竹田　　采実</a></li><li class='com-subinfo'>福　井/石　川/26</li></ul></div></td>
+<td class='col4' rowspan='2'></td>
+<td class='col5' rowspan='2'>.00</td>
+<td class='col6'>1.19</td>
+<td class='col7'>1.57</td>
+<td class='col8'><a href='javascript: void(0);' class='js-outIframe par-link01' data-url='/modules/datafile/?page=index_motor_hist&motor_no=69'>69</a></td>
+<td class='col9 '>31</td>
+<td class='col10' rowspan='2'>板が付いて足が悪くなりました<div class='comment_history'>
+<a href='javascript:void(0);' class='js-lightbox-btn history_link'>過去コメント</a>
+<div class='js-lightbox-target' style='display: none;'>
+<div class='modal_content history_content'>
+<h3 class='ttl-history u-mb_20'>竹田　　采実選手のコメント履歴</h3>
+<table class='par-table01 normal history'>
+
+							<tbody>
+
+								<tr>
+<th class='col1'>2026/12/28</th>
+<td class='col2' ><p>板が付いて足が悪くなりました</p></td>
+</tr>
+<tr>
+<th class='col1'>2026/12/27</th>
+<td class='col2' ><p>旋回やりづらくないし体感も良い</p></td>
+</tr>
+<tr>
+<th class='col1'>2026/12/26</th>
+<td class='col2' ><p>旋回やりづらくないし体感も良い</p></td>
+</tr>
+<tr>
+<th class='col1'>2026/12/25</th>
+<td class='col2' ><p>回り足良い感じで返ってくる感じ</p></td>
+</tr>
+<tr>
+<th class='col1'>2026/12/24</th>
+<td class='col2' ><p>貰ったまま行って乗りづらかった</p></td>
+</tr>
+
+							</tbody>
+
+						</table>
+</div>
+<link rel='stylesheet' href='/modules/yosou/css/simple-light-box.css?ver=1.0.20'></div>
+</div>
+</td>
+<td class='col11' rowspan='2'><a href='javascript:void(0);' onclick='setRace(1);' class='par-link01'>1</a></td>
+</tr>
+<tr>
+<td class='col6'>0.0</td>
+<td class='col7'>0.0</td>
+<td class='col8'>33.1</td>
+<td class='col9'>38.4</td>
+</tr>
+</tbody>
+<tbody>
+<tr>
+<td class='col1 icon_mark ' rowspan='2'><img src="/cdn/pc/images/yosou/icon_4.png"></td>
+<td class='col2 waku tei_color6' rowspan='2'>6</td>
+<td class='col3 tei_sub_color6' rowspan='2'><div class='com-racer-block'><div class='com-racer-img'><span style='background-image: url(/uploads/cdn/kao/faceimg/Face35421.jpg?d=20261229);'></span></div><!----><ul class='com-racer-info'><li class='com-toban'><span class='par-ico_kyubetu col-kyu_B2'>B2</span>/5421</li><li class='com-rname'><a href='https://www.boatrace.jp/owpc/pc/data/racersearch/profile?toban=5421' target='_blank'>原田　　朱理</a></li><li class='com-subinfo'>兵　庫/大　阪/25</li></ul></div></td>
+<td class='col4' rowspan='2'></td>
+<td class='col5' rowspan='2'>.24</td>
+<td class='col6'>1.94</td>
+<td class='col7'>1.00</td>
+<td class='col8'><a href='javascript: void(0);' class='js-outIframe par-link01' data-url='/modules/datafile/?page=index_motor_hist&motor_no=19'>19</a></td>
+<td class='col9 '>45</td>
+<td class='col10' rowspan='2'>チルト跳ねて直線は良いと思う<div class='comment_history'>
+<a href='javascript:void(0);' class='js-lightbox-btn history_link'>過去コメント</a>
+<div class='js-lightbox-target' style='display: none;'>
+<div class='modal_content history_content'>
+<h3 class='ttl-history u-mb_20'>原田　　朱理選手のコメント履歴</h3>
+<table class='par-table01 normal history'>
+
+							<tbody>
+
+								<tr>
+<th class='col1'>2026/12/28</th>
+<td class='col2' ><p>チルト跳ねて直線は良いと思う</p></td>
+</tr>
+<tr>
+<th class='col1'>2026/12/27</th>
+<td class='col2' ><p>明らかに合ってなかったしペラ</p></td>
+</tr>
+<tr>
+<th class='col1'>2026/12/26</th>
+<td class='col2' ><p>明らかに合ってなかったしペラ</p></td>
+</tr>
+<tr>
+<th class='col1'>2026/12/25</th>
+<td class='col2' ><p>戦える足にはなっていると思う</p></td>
+</tr>
+<tr>
+<th class='col1'>2026/12/24</th>
+<td class='col2' ><p>直線が弱いし出てる感じはない</p></td>
+</tr>
+
+							</tbody>
+
+						</table>
+</div>
+<link rel='stylesheet' href='/modules/yosou/css/simple-light-box.css?ver=1.0.20'></div>
+</div>
+</td>
+<td class='col11' rowspan='2'><a href='javascript:void(0);' onclick='setRace(2);' class='par-link01'>2</a></td>
+</tr>
+<tr>
+<td class='col6'>2.1</td>
+<td class='col7'>0.0</td>
+<td class='col8'>34.9</td>
+<td class='col9'>30.1</td>
+</tr>
+</tbody>
+
+				</table>
+
+				<div class="syussou_table_info">
+					<div class="mikuni_cyokuzen_btn">
+						<a class="par-btn01" href="http://www.mikuniks-web.jp/races/" target="_blank">三国専属記者の直前予想</a>
+						<a class="par-btn01" href="https://www2.mikuniks-web.jp/races/" target="_blank">AI予想</a>
+					</div>
+					<div class='hyou_mikata syussou_hyou_mikata'>
+
+						<a href='javascript:void(0);' class='js-lightbox-btn'>表の見方</a>
+
+						<div class='js-lightbox-target' style='display: none;'>
+
+							<div class='modal_content syussou_content'>
+
+								<h3 class='hyou_mikata_ttl'>表の見方</h3>
+
+								<div class='modal_img'><img src='/cdn/pc/images/yosou/img_player-result-modal.png?ver=1.0.3' alt='表の見方'> </div>
+
+								<div class='grade_summary'>
+
+									<h5 class='summary_ttl'>成績集計期間</h5>
+
+									<p class='summary_text'>
+										全国成績：開催初日の月を含む過去6ヶ月（今節成績は含みません）<br/>
+										当地成績：開催初日の年を含む過去3年（今節成績は含みません）<br/>
+										平均ST：全国期別の平均スタートタイミングです。<br/>
+										モーター・ボート2連対率：使用開始から前節終了時点
+									</p>
+
+								</div>
+
+							</div>
+
+							<link rel='stylesheet' href='/modules/yosou/css/simple-light-box.css?ver=1.0.20'>
+						</div>
+</div>
+				</div>
+
+				<div class="content_divider"></div>			<div class="zenjitsu_yosou_area">
+
+				<div class="zyosou_area">
+
+					<h4 class="yosou_sub_ttl">記者予想（前日）</h4>
+
+					<table class="par-table01">
+
+						<thead>
+
+							<tr>
+
+								<th class="col1">フォーカス</th>
+
+							</tr>
+
+						</thead>
+
+						<tbody>
+
+							<tr>
+
+								<td class="z_focus"><ul class='focus_list'><!----><li><span class='par-icon_num col-num_4'>４</span><span class='par-icon_mark __hyphen'>=</span><span class='par-icon_num col-num_1'>１</span><span class='par-icon_mark __hyphen'>-</span><span class='par-icon_num col-num_2'>２</span></li><!----><li><span class='par-icon_num col-num_4'>４</span><span class='par-icon_mark __hyphen'>=</span><span class='par-icon_num col-num_1'>１</span><span class='par-icon_mark __hyphen'>-</span><span class='par-icon_num col-num_6'>６</span></li><!----><li><span class='par-icon_num col-num_4'>４</span><span class='par-icon_mark __hyphen'>=</span><span class='par-icon_num col-num_2'>２</span><span class='par-icon_mark __hyphen'>-</span><span class='par-icon_num col-num_1'>１</span></li><!----><li><span class='par-icon_num col-num_4'>４</span><span class='par-icon_mark __hyphen'>=</span><span class='par-icon_num col-num_2'>２</span><span class='par-icon_mark __hyphen'>-</span><span class='par-icon_num col-num_6'>６</span></li><!----><li><span class='par-icon_num col-num_4'>４</span><span class='par-icon_mark __hyphen'>=</span><span class='par-icon_num col-num_6'>６</span><span class='par-icon_mark __hyphen'>-</span><span class='par-icon_num col-num_1'>１</span></li><!----></ul>
+</td>
+
+							</tr>
+
+						</tbody>
+
+					</table>
+
+				</div>
+
+				<div class="jyosou_area">
+
+					<h4 class="yosou_sub_ttl">JLCデータ予想</h4>
+
+					<table class="par-table01">
+
+						<thead>
+
+							<tr>
+
+								<th class="col1">フォーカス</th>
+
+								<th class="col2">信頼度</th>
+
+							</tr>
+
+						</thead>
+
+						<tbody>
+
+							<tr>
+
+								<td class="j_focus"><ul class='focus_list'><!----><li><span class='par-icon_num col-num_4'>４</span><span class='par-icon_mark __hyphen'>-</span><span class='par-icon_num col-num_2'>２</span><span class='par-icon_mark __hyphen'>-</span><span class='par-icon_num col-num_1'>１</span></li><!----><li><span class='par-icon_num col-num_4'>４</span><span class='par-icon_mark __hyphen'>-</span><span class='par-icon_num col-num_1'>１</span><span class='par-icon_mark __hyphen'>-</span><span class='par-icon_num col-num_2'>２</span></li><!----><li><span class='par-icon_num col-num_4'>４</span><span class='par-icon_mark __hyphen'>-</span><span class='par-icon_num col-num_2'>２</span><span class='par-icon_mark __hyphen'>-</span><span class='par-icon_num col-num_6'>６</span></li><!----><li><span class='par-icon_num col-num_4'>４</span><span class='par-icon_mark __hyphen'>-</span><span class='par-icon_num col-num_1'>１</span><span class='par-icon_mark __hyphen'>-</span><span class='par-icon_num col-num_6'>６</span></li><!----><li><span class='par-icon_num col-num_4'>４</span><span class='par-icon_mark __hyphen'>-</span><span class='par-icon_num col-num_6'>６</span><span class='par-icon_mark __hyphen'>-</span><span class='par-icon_num col-num_2'>２</span></li><!----></ul>
+</td>
+	
+								<td class="j_reliability">70%</td>
+
+							</tr>
+
+						</tbody>
+
+					</table>
+
+				</div>
+
+			</div>
+
+			<ul class="yosou_notes">
+
+				<li>※評価・記者予想およびJLCデータ予想は前日夜に作成する予想です。</li>
+
+				<li>※評価は◎、〇、△、×、空欄の順になります。</li>
+
+				<li>※情報受信時間の遅延等により、表示時間が遅れる場合がございます。</li>
+
+				<li>※選手コメントは前日に取材した内容になります。</li>
+
+			</ul>
+	</div>    </div>
+
+<script>
+	$(document).on("click", '.js-sub_tabs li a', function(ev){
+		let _this = $(this);
+		//選択されたレース番号 
+		var target_race= _this.attr("data-race");
+		//対象日付
+		var target_day = _this.attr("data-day");
+		//選択されたコンテンツ番号
+		var target_kind = _this.attr("data-kind");
+
+		var typelink = '/modules/yosou/group-syussou.php';
+		typelink = typelink+'?day='+target_day+'&race='+target_race+'&kind='+target_kind+'&if=1';
+
+		$(".yosou_contents iframe", parent.document).attr("src",typelink);
+		
+	});
+</script>
+
+</div>
+</div>
+</body>
+</html>
