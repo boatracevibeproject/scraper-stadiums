@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+  <meta name="robots" content="NOINDEX,NOFOLLOW" />
+  <!--[if lt IE 9]>
+  <script src="/themes/fukuoka/js/common/html5.js"></script>
+  <![endif]-->
+  <link rel="stylesheet" href="/themes/fukuoka/css/reset.css" type="text/css">
+  <link rel="stylesheet" href="/themes/fukuoka/css/common.css" type="text/css">
+  <link rel="stylesheet" href="/themes/fukuoka/css/common22.css" type="text/css">
+  <link rel="stylesheet" href="/modules/yosou/css/yosou.css?var=1" type="text/css">
+  <link rel="stylesheet" href="/modules/yosou/css/syussou.css?ver=1" type="text/css">  <script type="text/javascript" src="/themes/fukuoka/js/jquery-1.11.2.min.js"></script>
+  <script type="text/javascript" src="/themes/fukuoka/js/common.js"></script>
+  <script type="text/javascript">
+  $(function(){
+    $(".yosou_series_schedule", parent.document).html("12月25日（金）・26日（土）・27日（日）・28日（月）・29日（火）・30日（水）");
+    $(".yosou_tenbo", parent.document).html("<span class='title'>準優３番勝負は逃げ３連発が有力！</span><br /><p class='yosou_data'>ボートレース福岡の「歳末特選・福岡ソフトバンクホークス杯」は２９日、ベスト６入りを懸けた準優３番勝負が行われる。４日目１１Ｒが終了した時点で得点率トップに立っていた馬袋義則（１，Ｆ）が、最終１２Ｒで永田秀二（２，Ｆ）、木下雄介（５，Ｆ）とともに痛恨のフライング。その結果、藤岡俊介（１）がトップ通過を果たし、是澤孝宏（１）が２位、西村拓也（２，２）が３位で準優１号艇を手にした。藤岡と是澤は全体的に上位級の仕上がりで、準優１号艇の直近１０戦も藤岡が８勝、是澤は６勝とまずまずの戦績。西村はターン回りを中心に中堅上位といったところだが、準優１号艇は現在２１連勝中と素晴らしい成績を残しており、逃げ３連発が有力だ。また、森弘行が負傷のため帰郷した。</p>");
+    $(".tab_nthday", parent.document).html("<ul class=\"tab_nthday_menu\"><li class=\"tab_nthday_item done\" day=\"20261225\"><a href=\"javascript:void(0);\">初　日</a></li></li><li class=\"tab_nthday_item done\" day=\"20261226\"><a href=\"javascript:void(0);\">２日目</a></li></li><li class=\"tab_nthday_item done\" day=\"20261227\"><a href=\"javascript:void(0);\">３日目</a></li></li><li class=\"tab_nthday_item done current\" day=\"20261228\"><a href=\"javascript:void(0);\">４日目</a></li></li><li class=\"tab_nthday_item done\" day=\"20261229\"><a href=\"javascript:void(0);\">５日目</a></li></li><li class=\"tab_nthday_item not-yet\" day=\"20261230\"><span>最終日</span></li></li></ul>");
+    $(".tab_race", parent.document).html("<ul class=\"tab_race_menu\"><li class=\"tab_race_item done current\" race=\"1\"><a href=\"javascript:void(0);\">1R</a></li><li class=\"tab_race_item done\" race=\"2\"><a href=\"javascript:void(0);\">2R</a></li><li class=\"tab_race_item done\" race=\"3\"><a href=\"javascript:void(0);\">3R</a></li><li class=\"tab_race_item done\" race=\"4\"><a href=\"javascript:void(0);\">4R</a></li><li class=\"tab_race_item done\" race=\"5\"><a href=\"javascript:void(0);\">5R</a></li><li class=\"tab_race_item done\" race=\"6\"><a href=\"javascript:void(0);\">6R</a></li><li class=\"tab_race_item done\" race=\"7\"><a href=\"javascript:void(0);\">7R</a></li><li class=\"tab_race_item done\" race=\"8\"><a href=\"javascript:void(0);\">8R</a></li><li class=\"tab_race_item done\" race=\"9\"><a href=\"javascript:void(0);\">9R</a></li><li class=\"tab_race_item done\" race=\"10\"><a href=\"javascript:void(0);\">10R</a></li><li class=\"tab_race_item done\" race=\"11\"><a href=\"javascript:void(0);\">11R</a></li><li class=\"tab_race_item done\" race=\"12\"><a href=\"javascript:void(0);\">12R</a></li></ul>");
+    $(".tab_nthday_item a, .tab_race_item a", parent.document).on('click', function(){
+        $(this).parent().siblings().removeClass('current');
+        $(this).parent().addClass('current');
+        window.parent.setframe();
+    });
+    $(".raceinfo_day", parent.document).html("12月28日");
+    $(".raceinfo_race", parent.document).html("1R");
+    $(".raceinfo_title", parent.document).html("カタメン１予選");
+    $(".raceinfo_entryFixed", parent.document).html("");
+    $(".raceinfo_dento", parent.document).html("<img src=\"/modules/yosou/images/icon_clock.png\"> 締切時刻　<span>締切</span>");
+  });
+  </script>
+</head>
+<body class="yosou">
+<div class="contents-wrapper">
+
+<script type="text/javascript">
+    $(window).bind("load", function() {
+        // console.log( "document loaded" + $(".yosou_data", parent.document).height() );
+        if(parseInt($(".yosou_data", parent.document).height()) > 250) {
+            console.log("in llll");
+            $(".yosou_data", parent.document).css({"height": "14em", "overflow": "hidden"});
+            $(".yosou_data", parent.document).addClass("content");
+            $(".yosou_more", parent.document).css({"display": ""});
+        }else {
+            $(".yosou_more", parent.document).css({"display": "none"});
+        }
+    });
+</script>
+
+<div class='category-syussou inner'>
+<div class='heading02 mb_10'><h3>出走表</h3></div><table class='com-yosou-table syussou'>
+				<tr>
+					<th class='col1' rowspan='2'>印</th>
+					<th class='col2' rowspan='2'>艇番</th>
+					<th class='col3' rowspan='2'>級別/支部<br>レーサー名<br>登録番号/出身地/年齢</th>
+					<th class='col4' rowspan='2'>FL</th>
+					<th class='col5' rowspan='2'>平均ST</th>
+					<th class='col6 border_b'>全国成績</th>
+					<th class='col7 border_b'>当地成績</th>
+					<th class='col8 border_b'>モーター</th>
+					<th class='col9-11 border_b' colspan='3'>モーター評価</th>
+					<th class='col12' rowspan='2'>早見</th>
+					<th class='col13 col_last' rowspan='2'>過去<br>コメント</th>
+				</tr>
+				<tr>
+					<th class='col6'>勝率<br/>2連対率</th>
+					<th class='col7'>勝率<br/>2連対率</th>
+					<th class='col8'>番号<br/>2連対率</th>
+					<th class='col9'>出足</th>
+					<th class='col10'>まわり足</th>
+					<th class='col11'>伸び足</th>
+				</tr>
+				<tr>
+<td class='col1' rowspan='3'><img src="/modules/yosou/images/icon_race1.png"></td>
+<td class='col2 imp-num1 tei' rowspan='3'>1</td>
+<td class='col3 racer' rowspan='3'><ul>
+						<li class='com-subinfo'><font color='#ff0000'>A1</font>/大　阪</li>
+						<li class='com-rname'>渋谷　　明憲</li>
+						<li class='com-subinfo'>4436/大　阪/40</li>
+					 </ul></td>
+<td class='col4' rowspan='2'></td>
+<td class='col5' rowspan='2'>.15</td>
+<td class='col6 seiseki'>6.12</td>
+<td class='col7 seiseki'>4.50</td>
+<td class='col8 seiseki'>27</td>
+<td class='col9' rowspan='2'><img src="/modules/yosou/images/icon_race2.png"></td>
+<td class='col11' rowspan='2'><img src="/modules/yosou/images/icon_race2.png"></td>
+<td class='col10' rowspan='2'><img src="/modules/yosou/images/icon_race1.png"></td>
+<td class='col12' rowspan='2'><a href='javascript:void(0);' onclick='setRace(11);' class=7chart7>11R</a></td>
+<td class='col13 col_last border_b' rowspan='3'><a href='javascript: void(0);' class='js-lightbox-btn'>
+<img src='./images/syussou/icon_balloon.png' alt=''>
+</a>
+<div class='js-lightbox-target' style='display: none;'>
+<p class='racername'>渋谷　　明憲選手の過去コメント</p>
+<div class='comment-table'>
+<ul class='comment-group odd'>
+<li class='comment-list item-date'>2026/12/29</li>
+<li class='comment-list item-comment'>バランスが取れて水準は十分にある。</li>
+</ul>
+<ul class='comment-group even'>
+<li class='comment-list item-date'>2026/12/28</li>
+<li class='comment-list item-comment'>整備で上向き。バランス型で中堅より上。</li>
+</ul>
+<ul class='comment-group odd'>
+<li class='comment-list item-date'>2026/12/27</li>
+<li class='comment-list item-comment'>リングを換えて掛かりが良くなった。</li>
+</ul>
+<ul class='comment-group even'>
+<li class='comment-list item-date'>2026/12/26</li>
+<li class='comment-list item-comment'>展示タイムのような良さは感じはなかった。</li>
+</ul>
+<ul class='comment-group odd'>
+<li class='comment-list item-date'>2026/12/25</li>
+<li class='comment-list item-comment'>直線で下がらない。悪い感じはしない。</li>
+</ul>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class='col6 ritsu'>44.5</td>
+<td class='col7 ritsu'>33.3</td>
+<td class='col8 ritsu'>36.5</td>
+</tr>
+<tr>
+<td  class='comment' colspan='9'><dl class='block'>
+					<dt class='box'>選手コメント：</dt>
+					<dd class='box'>整備で上向き。バランス型で中堅より上。</dd>
+				</dl></td>
+</tr>
+<tr>
+<td class='col1' rowspan='3'></td>
+<td class='col2 imp-num2 tei' rowspan='3'>2</td>
+<td class='col3 racer' rowspan='3'><ul>
+						<li class='com-subinfo'>B1/佐　賀</li>
+						<li class='com-rname'>熊本　　英一</li>
+						<li class='com-subinfo'>3989/佐　賀/48</li>
+					 </ul></td>
+<td class='col4' rowspan='2'></td>
+<td class='col5' rowspan='2'>.21</td>
+<td class='col6 seiseki'>4.41</td>
+<td class='col7 seiseki'>4.74</td>
+<td class='col8 seiseki'>30</td>
+<td class='col9' rowspan='2'><img src="/modules/yosou/images/icon_race2.png"></td>
+<td class='col11' rowspan='2'><img src="/modules/yosou/images/icon_race2.png"></td>
+<td class='col10' rowspan='2'><img src="/modules/yosou/images/icon_race2.png"></td>
+<td class='col12' rowspan='2'><a href='javascript:void(0);' onclick='setRace(6);' class=7chart7>6R</a></td>
+<td class='col13 col_last border_b' rowspan='3'><a href='javascript: void(0);' class='js-lightbox-btn'>
+<img src='./images/syussou/icon_balloon.png' alt=''>
+</a>
+<div class='js-lightbox-target' style='display: none;'>
+<p class='racername'>熊本　　英一選手の過去コメント</p>
+<div class='comment-table'>
+<ul class='comment-group odd'>
+<li class='comment-list item-date'>2026/12/29</li>
+<li class='comment-list item-comment'>後半は調整失敗。起こしがこなかった。</li>
+</ul>
+<ul class='comment-group even'>
+<li class='comment-list item-date'>2026/12/28</li>
+<li class='comment-list item-comment'>展開が悪いだけで、回り足はまずまず。</li>
+</ul>
+<ul class='comment-group odd'>
+<li class='comment-list item-date'>2026/12/27</li>
+<li class='comment-list item-comment'>レースができているし、変わらず良さそう。</li>
+</ul>
+<ul class='comment-group even'>
+<li class='comment-list item-date'>2026/12/26</li>
+<li class='comment-list item-comment'>結構いいと思う。乗り心地も大丈夫。</li>
+</ul>
+<ul class='comment-group odd'>
+<li class='comment-list item-date'>2026/12/25</li>
+<li class='comment-list item-comment'>ペラは少し叩いた。違和感は特にない。</li>
+</ul>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class='col6 ritsu'>21.6</td>
+<td class='col7 ritsu'>28.2</td>
+<td class='col8 ritsu'>31.8</td>
+</tr>
+<tr>
+<td  class='comment' colspan='9'><dl class='block'>
+					<dt class='box'>選手コメント：</dt>
+					<dd class='box'>展開が悪いだけで、回り足はまずまず。</dd>
+				</dl></td>
+</tr>
+<tr>
+<td class='col1' rowspan='3'><img src="/modules/yosou/images/icon_race4.png"></td>
+<td class='col2 imp-num3 tei' rowspan='3'>3</td>
+<td class='col3 racer' rowspan='3'><ul>
+						<li class='com-subinfo'>B1/東　京</li>
+						<li class='com-rname'>森　　　弘行</li>
+						<li class='com-subinfo'>3467/東　京/58</li>
+					 </ul></td>
+<td class='col4' rowspan='2'></td>
+<td class='col5' rowspan='2'>.20</td>
+<td class='col6 seiseki'>4.33</td>
+<td class='col7 seiseki'>4.32</td>
+<td class='col8 seiseki'>47</td>
+<td class='col9' rowspan='2'><img src="/modules/yosou/images/icon_race2.png"></td>
+<td class='col11' rowspan='2'><img src="/modules/yosou/images/icon_race2.png"></td>
+<td class='col10' rowspan='2'><img src="/modules/yosou/images/icon_race2.png"></td>
+<td class='col12' rowspan='2'><a href='javascript:void(0);' onclick='setRace(10);' class=7chart7>10R</a></td>
+<td class='col13 col_last border_b' rowspan='3'><a href='javascript: void(0);' class='js-lightbox-btn'>
+<img src='./images/syussou/icon_balloon.png' alt=''>
+</a>
+<div class='js-lightbox-target' style='display: none;'>
+<p class='racername'>森　　　弘行選手の過去コメント</p>
+<div class='comment-table'>
+<ul class='comment-group odd'>
+<li class='comment-list item-date'>2026/12/28</li>
+<li class='comment-list item-comment'>押しが甘かった。回り足を良くしたい。</li>
+</ul>
+<ul class='comment-group even'>
+<li class='comment-list item-date'>2026/12/27</li>
+<li class='comment-list item-comment'>初日より良かった。足は悪くない。</li>
+</ul>
+<ul class='comment-group odd'>
+<li class='comment-list item-date'>2026/12/26</li>
+<li class='comment-list item-comment'>藤岡くんに伸びられた。新ペラの調整が必要。</li>
+</ul>
+<ul class='comment-group even'>
+<li class='comment-list item-date'>2026/12/25</li>
+<li class='comment-list item-comment'>新ペラを叩いている途中で、よく分からない。</li>
+</ul>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class='col6 ritsu'>25.5</td>
+<td class='col7 ritsu'>16.2</td>
+<td class='col8 ritsu'>25.0</td>
+</tr>
+<tr>
+<td  class='comment' colspan='9'><dl class='block'>
+					<dt class='box'>選手コメント：</dt>
+					<dd class='box'>押しが甘かった。回り足を良くしたい。</dd>
+				</dl></td>
+</tr>
+<tr>
+<td class='col1' rowspan='3'><img src="/modules/yosou/images/icon_race2.png"></td>
+<td class='col2 imp-num4 tei' rowspan='3'>4</td>
+<td class='col3 racer' rowspan='3'><ul>
+						<li class='com-subinfo'>B1/佐　賀</li>
+						<li class='com-rname'>梶山　　涼斗</li>
+						<li class='com-subinfo'>5014/佐　賀/28</li>
+					 </ul></td>
+<td class='col4' rowspan='2'></td>
+<td class='col5' rowspan='2'>.14</td>
+<td class='col6 seiseki'>4.13</td>
+<td class='col7 seiseki'>5.98</td>
+<td class='col8 seiseki'>37</td>
+<td class='col9' rowspan='2'><img src="/modules/yosou/images/icon_race1.png"></td>
+<td class='col11' rowspan='2'><img src="/modules/yosou/images/icon_race1.png"></td>
+<td class='col10' rowspan='2'><img src="/modules/yosou/images/icon_race2.png"></td>
+<td class='col12' rowspan='2'><a href='javascript:void(0);' onclick='setRace(5);' class=7chart7>5R</a></td>
+<td class='col13 col_last border_b' rowspan='3'><a href='javascript: void(0);' class='js-lightbox-btn'>
+<img src='./images/syussou/icon_balloon.png' alt=''>
+</a>
+<div class='js-lightbox-target' style='display: none;'>
+<p class='racername'>梶山　　涼斗選手の過去コメント</p>
+<div class='comment-table'>
+<ul class='comment-group odd'>
+<li class='comment-list item-date'>2026/12/29</li>
+<li class='comment-list item-comment'>出足や行き足、回り足は本当にいい。</li>
+</ul>
+<ul class='comment-group even'>
+<li class='comment-list item-date'>2026/12/28</li>
+<li class='comment-list item-comment'>回って押すし、道中も前に追いつく。</li>
+</ul>
+<ul class='comment-group odd'>
+<li class='comment-list item-date'>2026/12/27</li>
+<li class='comment-list item-comment'>現状でもバランスが取れていい方だと思う。</li>
+</ul>
+<ul class='comment-group even'>
+<li class='comment-list item-date'>2026/12/26</li>
+<li class='comment-list item-comment'>しっかりグリップするし、直線も良さそう。</li>
+</ul>
+<ul class='comment-group odd'>
+<li class='comment-list item-date'>2026/12/25</li>
+<li class='comment-list item-comment'>出て行くことはないが、しっかり起きる。</li>
+</ul>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class='col6 ritsu'>19.0</td>
+<td class='col7 ritsu'>40.0</td>
+<td class='col8 ritsu'>32.4</td>
+</tr>
+<tr>
+<td  class='comment' colspan='9'><dl class='block'>
+					<dt class='box'>選手コメント：</dt>
+					<dd class='box'>回って押すし、道中も前に追いつく。</dd>
+				</dl></td>
+</tr>
+<tr>
+<td class='col1' rowspan='3'><img src="/modules/yosou/images/icon_race3.png"></td>
+<td class='col2 imp-num5 tei' rowspan='3'>5</td>
+<td class='col3 racer' rowspan='3'><ul>
+						<li class='com-subinfo'>B1/<font color='#ff0000'>福　岡</font></li>
+						<li class='com-rname'>寳田　　亮治</li>
+						<li class='com-subinfo'>3523/福　岡/58</li>
+					 </ul></td>
+<td class='col4' rowspan='2'></td>
+<td class='col5' rowspan='2'>.20</td>
+<td class='col6 seiseki'>4.58</td>
+<td class='col7 seiseki'>5.39</td>
+<td class='col8 seiseki'>66</td>
+<td class='col9' rowspan='2'><img src="/modules/yosou/images/icon_race2.png"></td>
+<td class='col11' rowspan='2'><img src="/modules/yosou/images/icon_race3.png"></td>
+<td class='col10' rowspan='2'><img src="/modules/yosou/images/icon_race2.png"></td>
+<td class='col12' rowspan='2'><a href='javascript:void(0);' onclick='setRace(8);' class=7chart7>8R</a></td>
+<td class='col13 col_last border_b' rowspan='3'><a href='javascript: void(0);' class='js-lightbox-btn'>
+<img src='./images/syussou/icon_balloon.png' alt=''>
+</a>
+<div class='js-lightbox-target' style='display: none;'>
+<p class='racername'>寳田　　亮治選手の過去コメント</p>
+<div class='comment-table'>
+<ul class='comment-group odd'>
+<li class='comment-list item-date'>2026/12/29</li>
+<li class='comment-list item-comment'>軽さが気になる。チルト０で合わせたい。</li>
+</ul>
+<ul class='comment-group even'>
+<li class='comment-list item-date'>2026/12/28</li>
+<li class='comment-list item-comment'>とにかくトルク感がない。整備も考える。</li>
+</ul>
+<ul class='comment-group odd'>
+<li class='comment-list item-date'>2026/12/27</li>
+<li class='comment-list item-comment'>チルトを跳ねた前半の足はまあまあだった。</li>
+</ul>
+<ul class='comment-group even'>
+<li class='comment-list item-date'>2026/12/26</li>
+<li class='comment-list item-comment'>走り出せば悪くないけど、手前が鈍い。</li>
+</ul>
+<ul class='comment-group odd'>
+<li class='comment-list item-date'>2026/12/25</li>
+<li class='comment-list item-comment'>下がることはないが、手前の足が全くない。</li>
+</ul>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class='col6 ritsu'>22.5</td>
+<td class='col7 ritsu'>44.4</td>
+<td class='col8 ritsu'>34.7</td>
+</tr>
+<tr>
+<td  class='comment' colspan='9'><dl class='block'>
+					<dt class='box'>選手コメント：</dt>
+					<dd class='box'>とにかくトルク感がない。整備も考える。</dd>
+				</dl></td>
+</tr>
+<tr>
+<td class='col1' rowspan='3'></td>
+<td class='col2 imp-num6 tei' rowspan='3'>6</td>
+<td class='col3 racer' rowspan='3'><ul>
+						<li class='com-subinfo'>B2/<font color='#ff0000'>福　岡</font></li>
+						<li class='com-rname'>甲斐　　貴大</li>
+						<li class='com-subinfo'>5426/福　岡/24</li>
+					 </ul></td>
+<td class='col4' rowspan='2'></td>
+<td class='col5' rowspan='2'>.20</td>
+<td class='col6 seiseki'>2.22</td>
+<td class='col7 seiseki'>2.18</td>
+<td class='col8 seiseki'>68</td>
+<td class='col9' rowspan='2'><img src="/modules/yosou/images/icon_race2.png"></td>
+<td class='col11' rowspan='2'><img src="/modules/yosou/images/icon_race3.png"></td>
+<td class='col10' rowspan='2'><img src="/modules/yosou/images/icon_race2.png"></td>
+<td class='col12' rowspan='2'><a href='javascript:void(0);' onclick='setRace(7);' class=7chart7>7R</a></td>
+<td class='col13 col_last border_b' rowspan='3'><a href='javascript: void(0);' class='js-lightbox-btn'>
+<img src='./images/syussou/icon_balloon.png' alt=''>
+</a>
+<div class='js-lightbox-target' style='display: none;'>
+<p class='racername'>甲斐　　貴大選手の過去コメント</p>
+<div class='comment-table'>
+<ul class='comment-group odd'>
+<li class='comment-list item-date'>2026/12/29</li>
+<li class='comment-list item-comment'>ターン回りがいい。伸びはもう少し欲しい。</li>
+</ul>
+<ul class='comment-group even'>
+<li class='comment-list item-date'>2026/12/28</li>
+<li class='comment-list item-comment'>回り過ぎの体感で、ターンで滑っていた。</li>
+</ul>
+<ul class='comment-group odd'>
+<li class='comment-list item-date'>2026/12/27</li>
+<li class='comment-list item-comment'>どちらかと言えばターン系がいい。</li>
+</ul>
+<ul class='comment-group even'>
+<li class='comment-list item-date'>2026/12/26</li>
+<li class='comment-list item-comment'>乗り心地が良かった。足は普通くらい。</li>
+</ul>
+<ul class='comment-group odd'>
+<li class='comment-list item-date'>2026/12/25</li>
+<li class='comment-list item-comment'>下がることはない。回転を合わせたい。</li>
+</ul>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class='col6 ritsu'>4.4</td>
+<td class='col7 ritsu'>0.0</td>
+<td class='col8 ritsu'>36.8</td>
+</tr>
+<tr>
+<td  class='comment' colspan='9'><dl class='block'>
+					<dt class='box'>選手コメント：</dt>
+					<dd class='box'>回り過ぎの体感で、ターンで滑っていた。</dd>
+				</dl></td>
+</tr>
+
+			</table><div class='mikata'><a href='javascript:void(0);' class='js-lightbox-btn' data-img-path='./images/syussou/img_about.gif'><img src='/modules/yosou/images/btn_about.png' alt=''></a><div class='js-lightbox-target' style='display: none;'><img src='./images/syussou/img_about.gif' alt=''></div></div><div class='heading02 mt_10 mb_10'><h3>前日予想</h3></div><div class='zYosou block'>
+				<div class='box'><table class='com-yosou-table sinnyu'>
+				<tr><th class='col_last' colspan='6'>進入予想</th></tr>
+				<tr><td class='imp-num1'>1</td><td class='imp-num2'>2</td><td class='imp-num3'>3</td><td class='imp-num4'>4</td><td class='imp-num5'>5</td><td class='imp-num6 col_last'>6</td></tr>
+				<tr><td class=''>S</td><td class=''>S</td><td class=''>S</td><td class=''>D</td><td class=''>D</td><td class=' col_last'>D</td></tr>
+			</table></div>
+				<div class='box'><table class='com-yosou-table yComment'>
+				<tr><th class='col_last'>予想コメント</th></tr>
+				<tr><td class='col_last'>渋谷はスリットの足が良化ムード。イン速攻で決着をつける。変わらず機力好調な梶山が追走一番手。寳田は２走１３点の勝負駆け。</td></tr>
+			</table></div>
+				<div class='box'><table class='com-yosou-table jishindo'>
+				<tr><th class='col_last'>自信度</th></tr>
+				<tr><td class='col_last'>70%</td></tr>
+			</table></div>
+			</div></div>
+<script type="text/javascript" src="/modules/yosou/js/simple-light-box.js"></script>
+<script>
+	function setRace( RaceNumber ){
+		$("#yosou_block .tab_race_item a", window.parent.document).eq( ~~RaceNumber-1 ).trigger("click");
+	}
+</script>
+
+</div>
+</body>
+</html>

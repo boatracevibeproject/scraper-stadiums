@@ -19,7 +19,7 @@ use Symfony\Component\HttpClient\Response\MockResponse;
 final class MockBrowser
 {
     /**
-     * @param array<string, string|array{status: int}> $fixturesByUrl
+     * @param array<string, string|array{status: int}|array{html: string}> $fixturesByUrl
      * @return \Symfony\Component\BrowserKit\HttpBrowser
      */
     public static function create(array $fixturesByUrl): HttpBrowser
@@ -31,7 +31,7 @@ final class MockBrowser
 
     /**
      * @param string $url
-     * @param array<string, string|array{status: int}> $fixturesByUrl
+     * @param array<string, string|array{status: int}|array{html: string}> $fixturesByUrl
      * @return \Symfony\Component\HttpClient\Response\MockResponse
      * @throws \RuntimeException
      */
@@ -44,7 +44,10 @@ final class MockBrowser
         $entry = $fixturesByUrl[$url];
 
         if (is_array($entry)) {
-            return new MockResponse('', ['http_code' => $entry['status']]);
+            return new MockResponse($entry['html'] ?? '', [
+                'http_code' => $entry['status'] ?? 200,
+                'response_headers' => ['content-type' => 'text/html; charset=utf-8'],
+            ]);
         }
 
         $path = __DIR__ . '/fixtures/' . $entry;
@@ -54,7 +57,12 @@ final class MockBrowser
         }
 
         return new MockResponse((string) file_get_contents($path), [
-            'response_headers' => ['content-type' => 'text/html; charset=utf-8'],
+            'response_headers' => ['content-type' => match (pathinfo($path, PATHINFO_EXTENSION)) {
+                'js' => 'application/javascript',
+                'json' => 'application/json',
+                'pdf' => 'application/pdf',
+                default => 'text/html; charset=utf-8',
+            }],
         ]);
     }
 }

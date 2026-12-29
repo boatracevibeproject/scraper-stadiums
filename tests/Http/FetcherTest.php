@@ -32,6 +32,19 @@ final class FetcherTest extends TestCase
         $this->assertSame(['www.example.jp'], $spy->hosts);
     }
 
+    public function testReturnsTheRawBodyOnSuccess(): void
+    {
+        $spy = $this->spy();
+        $fetcher = $this->fetcher(new MockHttpClient([
+            new MockResponse('{"a":"<b>"}', ['response_headers' => ['content-type' => 'application/json']]),
+            new MockResponse('not found', ['http_code' => 404]),
+        ]), $spy);
+
+        $this->assertSame('{"a":"<b>"}', $fetcher->getContent('https://www.example.jp/data.json'));
+        $this->assertNull($fetcher->getContent('https://www.example.jp/none.json'));
+        $this->assertSame(['www.example.jp', 'www.example.jp'], $spy->hosts);
+    }
+
     public function testLowercasesTheHostBeforeThrottling(): void
     {
         $spy = $this->spy();
