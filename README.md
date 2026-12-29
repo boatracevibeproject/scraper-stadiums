@@ -78,7 +78,7 @@ $scraper->sources(Kind::RacerComments);        // list<SourceDescriptor>（全�
 
 `Scraper` のコンストラクタは、すべて省略可能な 4 つの引数 `httpBrowser` / `rateLimiter` / `retryPolicy` / `registry` を取ります。レート制御は実際に叩く URL のホストごとです。
 
-- 既定のホスト別の呼び出し間隔は 3.0 秒（下限 1.0 秒）です。変えるときは `rateLimiter` 引数に `new HostRateLimiter(5.0)` のように渡します。
+- 呼び出し間隔はホストごとに数え、既定は 3.0 秒（下限 1.0 秒）です。変えるときは `rateLimiter` 引数に `new HostRateLimiter(5.0)` のように渡します。
 - 対応するソースが無い場を渡すと `UnsupportedSourceException` を投げます（再試行しません）。
 - `scrapeRacerComments()` と `supports()` は、場番号が 1〜24 の範囲外なら `ValueError` を投げます（`sources()` は場番号を検証しません）。
 - `$date` は Carbon 対応の日付文字列または Carbon インスタンスです。
@@ -228,17 +228,17 @@ $scraper->sources(Kind::RacerComments);        // list<SourceDescriptor>（全�
 
 - 利用時は、各場の公式サイトの利用規約を遵守してください。
 - **大村**は、開催中の節の外の日付を要求すると、その日付ではなく最新日のページを返します。ページが名乗る日付で弾くため、このライブラリは節の外では `null` を返します。
-- **唐津の直前コメント**の markup は、2026-10-18 に実ページで確認しています（`<p class='cComment u-accent'>` で、末尾に「（HH：MM現在）」の時刻が付きます）。
+- **唐津の直前コメント**のマークアップは、2026-10-18 に実ページで確認しています（`<p class='cComment u-accent'>` で、末尾に「（HH：MM現在）」の時刻が付きます）。
 - **住之江**は、場の公式サイトに選手コメントが無く、公式サイトのお知らせが案内する「関西スポーツ新聞5社 選手コメント」を読みます。対象の節だけの企画なので、それ以外の開催日は `null` になります。当日分は朝 7 時の時点ではまだ空でした（2026-12-29）。
 - **宮島**は予想紙の PDF から、文字の座標で列を切り分けて読みます。列の位置が変わると `UnexpectedPageException` になります。PDF の解析に、メモリを 70MB ほど使います。
 - Windows の PHP で `certificate verify failed` になるときは、php.ini の `openssl.cafile` と `curl.cainfo` に CA 証明書のファイルを設定してください（浜名湖と三国で確認。サイトの証明書は正しく、PHP が参照するルート証明書が足りないために起きます）。
 - スクレイピング対象のサイトの構造が変更された場合、正しくデータを取得できなくなる可能性があります。通常のテストは固定した fixture を読むため、その検知は smoke が担います。
 - smoke（`vendor/bin/phpunit --testsuite=Smoke`）は、各ソースが保持しているはずの日を実際に叩く唯一のテストで、GitHub Actions で毎朝 09:30 JST に回します。GitHub のホステッドランナーは日本国外の IP のため、場のサイトに遮断されることがあります。その場合は smoke を手動実行（`workflow_dispatch` のみ）に切り替えます。住之江だけは、開催日でも対象外の節なら `null` が正しいので、`null` を失敗とみなしません。
 - ライブラリはキャッシュを持ちません。蓄積や再利用が要る場合は、利用側で保存してください。
-- 0.x の間は、返り値の形が変わる変更を minor で行い、この欄に記載します。
+- 0.x の間は、返り値の形が変わる変更をマイナーバージョンで行い、この欄に記載します。
   - 0.3.0: 浜名湖・蒲郡・常滑・津・三国・住之江・尼崎・鳴門・児島・宮島・徳山・下関・福岡に対応しました（依存に `smalot/pdfparser` を追加）。返り値の形は変わりません。若松は、出走表が出ていてもまだ誰のコメントも無いレースを、`comments` が空の選手としてではなく `missing_races` で返し、コメントがあるのに日付が見つからないページを `null` ではなく例外にするようになりました。curl の CA 設定が無い Windows で、大村・芦屋・若松などの取得が時間切れになる不具合を直しました（`Connection: keep-alive` を送るのをやめました）。
   - 0.2.0: 返り値に `missing_races` を追加しました（大村・唐津・芦屋では常に `null`）。若松に対応しました。
 
 ## 📄 License
 
-BVP Scraper Stadiums は [MIT license](LICENSE) の元で公開されています。
+BVP Scraper Stadiums は [MIT license](LICENSE) の下で公開されています。
