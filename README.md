@@ -10,6 +10,7 @@
 [![audit](https://github.com/boatracevibeproject/scraper-stadiums/actions/workflows/audit.yml/badge.svg)](https://github.com/boatracevibeproject/scraper-stadiums/actions/workflows/audit.yml)
 [![smoke](https://github.com/boatracevibeproject/scraper-stadiums/actions/workflows/smoke.yml/badge.svg)](https://github.com/boatracevibeproject/scraper-stadiums/actions/workflows/smoke.yml)
 [![keepalive](https://github.com/boatracevibeproject/scraper-stadiums/actions/workflows/keepalive.yml/badge.svg)](https://github.com/boatracevibeproject/scraper-stadiums/actions/workflows/keepalive.yml)
+[![dependabot-updates](https://github.com/boatracevibeproject/scraper-stadiums/actions/workflows/dependabot/dependabot-updates/badge.svg)](https://github.com/boatracevibeproject/scraper-stadiums/actions/workflows/dependabot/dependabot-updates)
 
 ## 概要
 
@@ -240,4 +241,4 @@ $scraper->sources(Kind::RacerComments);        // list<SourceDescriptor>（全�
 
 ## 📄 License
 
-Scraper Stadiums は [MIT license](LICENSE) の元で公開されています。
+BVP Scraper Stadiums は [MIT license](LICENSE) の元で公開されています。
