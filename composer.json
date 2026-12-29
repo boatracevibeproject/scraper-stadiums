@@ -1,6 +1,6 @@
 {
     "name": "bvp/scraper-stadiums",
-    "description": "BVP Scraper Stadiums",
+    "description": "BVP Scraper Stadiums：各場の公式サイトにしか無い情報（選手コメントなど）を取得する PHP ライブラリ | Scrapes stadium-only data such as racer comments",
     "license": "MIT",
     "type": "library",
     "keywords": [
